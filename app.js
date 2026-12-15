@@ -1123,9 +1123,19 @@ function renderItemDetail(id){
   // SEO avancé : titre/description personnalisés par l'admin (onglet
   // Catalogue), sinon générés automatiquement à partir des infos réelles
   // de l'article — jamais de contenu inventé.
-  const seoTitle = (item.seoTitle && item.seoTitle.trim()) || `${item.name} — JC Multimedia`;
-  const seoDesc = (item.seoDescription && item.seoDescription.trim())
-    || (item.utility || item.description || `${item.name} — disponible chez JC Multimedia, Port-au-Prince.`);
+  // Même règle que api/_seo.js (itemMeta) pour que le navigateur et les robots voient la même chose.
+  const seoClean = (s, max) => {
+    const x = String(s == null ? '' : s).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    if(!max || x.length <= max) return x;
+    const cut = x.slice(0, max - 1), sp = cut.lastIndexOf(' ');
+    return (sp > max * 0.6 ? cut.slice(0, sp) : cut).replace(/[\s,;:.\-–—]+$/, '') + '…';
+  };
+  const customTitle = seoClean(item.seoTitle, 70);
+  const seoTitle = customTitle.length >= 25 ? customTitle : `${seoClean(item.name, 60)} — JC Multimedia`;
+  const customDesc = seoClean(item.seoDescription, 160);
+  const seoDesc = (customDesc.length >= 50 ? customDesc : '')
+    || seoClean(item.utility, 160) || seoClean(item.description, 160)
+    || `${seoClean(item.name, 80)} — disponible chez JC Multimedia, Port-au-Prince.`;
 
   document.title = seoTitle;
   const setMeta = (id, val) => { const el = document.getElementById(id); if(el) el.setAttribute('content', val); };
@@ -1281,8 +1291,10 @@ function copyItemLink(){
 function shareItem(id){
   const item = ALL_ITEMS[id];
   if(!item) return;
-  const section = isEstimate(item) ? 'services' : 'boutique';
-  const url = `${window.location.origin}/partage/${section}/${item.slug || item.id}`;
+  // Adresse officielle de la fiche : elle contient elle-même les balises d'aperçu
+  // (api/article.js). Les anciens liens /partage/… continuent de fonctionner.
+  const base = /(^|\.)jcmultimedia\.online$/.test(window.location.hostname) ? 'https://www.jcmultimedia.online' : window.location.origin;
+  const url = base + itemUrlPath(item);
   if(navigator.share){
     navigator.share({ title: item.name, url }).catch(()=>{});
   } else if(navigator.clipboard){

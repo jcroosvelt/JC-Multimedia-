@@ -2,34 +2,239 @@
   "cleanUrls": false,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/", "destination": "/index.html" },
-    { "source": "/boutique", "destination": "/boutique.html" },
-    { "source": "/services", "destination": "/services.html" },
-    { "source": "/portfolio", "destination": "/portfolio.html" },
-    { "source": "/faq", "destination": "/faq.html" },
-    { "source": "/confidentialite", "destination": "/confidentialite.html" },
-    { "source": "/conditions", "destination": "/conditions.html" },
-    { "source": "/livraison", "destination": "/livraison.html" },
-    { "source": "/suivi", "destination": "/suivi.html" },
-    { "source": "/promotions", "destination": "/promotions.html" },
-    { "source": "/retour-paiement", "destination": "/retour-paiement.html" },
-    { "source": "/admin", "destination": "/admin.html" },
-    { "source": "/article/:id", "destination": "/article.html" },
-    { "source": "/boutique/:slug", "destination": "/article.html" },
-    { "source": "/services/:slug", "destination": "/article.html" },
-    { "source": "/partage/:section/:slug", "destination": "/api/share?section=:section&slug=:slug" },
-    { "source": "/payer/:token", "destination": "/payer.html" },
-    { "source": "/sitemap-fiches.xml", "destination": "/api/sitemap-fiches" }
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/boutique",
+      "destination": "/boutique.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/services.html"
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/portfolio.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq.html"
+    },
+    {
+      "source": "/confidentialite",
+      "destination": "/confidentialite.html"
+    },
+    {
+      "source": "/conditions",
+      "destination": "/conditions.html"
+    },
+    {
+      "source": "/livraison",
+      "destination": "/livraison.html"
+    },
+    {
+      "source": "/suivi",
+      "destination": "/suivi.html"
+    },
+    {
+      "source": "/promotions",
+      "destination": "/promotions.html"
+    },
+    {
+      "source": "/retour-paiement",
+      "destination": "/retour-paiement.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/article/:id",
+      "destination": "/api/article?id=:id"
+    },
+    {
+      "source": "/boutique/:slug",
+      "destination": "/api/article?section=boutique&slug=:slug"
+    },
+    {
+      "source": "/services/:slug",
+      "destination": "/api/article?section=services&slug=:slug"
+    },
+    {
+      "source": "/partage/:section/:slug",
+      "destination": "/api/share?section=:section&slug=:slug"
+    },
+    {
+      "source": "/payer/:token",
+      "destination": "/payer.html"
+    },
+    {
+      "source": "/sitemap-fiches.xml",
+      "destination": "/api/sitemap-fiches"
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
       ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/payer/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/retour-paiement",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/suivi",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/partage/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/assetlinks.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/(og-image\\.png|icon-192\\.png|icon-512\\.png|apple-touch-icon\\.png|favicon\\.ico)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "api/article.js": {
+      "includeFiles": "article.html"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/boutique.html",
+      "destination": "/boutique",
+      "permanent": true
+    },
+    {
+      "source": "/services.html",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio.html",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/faq.html",
+      "destination": "/faq",
+      "permanent": true
+    },
+    {
+      "source": "/confidentialite.html",
+      "destination": "/confidentialite",
+      "permanent": true
+    },
+    {
+      "source": "/conditions.html",
+      "destination": "/conditions",
+      "permanent": true
+    },
+    {
+      "source": "/livraison.html",
+      "destination": "/livraison",
+      "permanent": true
+    },
+    {
+      "source": "/suivi.html",
+      "destination": "/suivi",
+      "permanent": true
+    },
+    {
+      "source": "/promotions.html",
+      "destination": "/promotions",
+      "permanent": true
+    },
+    {
+      "source": "/retour-paiement.html",
+      "destination": "/retour-paiement",
+      "permanent": true
+    },
+    {
+      "source": "/admin.html",
+      "destination": "/admin",
+      "permanent": true
+    },
+    {
+      "source": "/article.html",
+      "destination": "/boutique",
+      "permanent": true
     }
   ]
 }

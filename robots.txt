@@ -1,6 +1,10 @@
+# JC Multimedia — les pages publiques et leurs images d'aperçu restent accessibles aux robots
+# (Google, WhatsApp, Facebook, Telegram, LinkedIn, X, Discord…).
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /payer/
+Disallow: /retour-paiement
 
 Sitemap: https://www.jcmultimedia.online/sitemap.xml
 Sitemap: https://www.jcmultimedia.online/sitemap-fiches.xml

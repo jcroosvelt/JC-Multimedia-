@@ -1,0 +1,16 @@
+{
+  "siteUrl": "https://www.jcmultimedia.online",
+  "pages": [
+    { "file": "index.html",           "path": "/" },
+    { "file": "boutique.html",        "path": "/boutique",        "breadcrumb": "Boutique" },
+    { "file": "services.html",        "path": "/services",        "breadcrumb": "Nos services" },
+    { "file": "promotions.html",      "path": "/promotions",      "breadcrumb": "Promotions" },
+    { "file": "portfolio.html",       "path": "/portfolio",       "breadcrumb": "Portfolio" },
+    { "file": "faq.html",             "path": "/faq",             "breadcrumb": "FAQ" },
+    { "file": "livraison.html",       "path": "/livraison",       "breadcrumb": "Livraison et retours" },
+    { "file": "conditions.html",      "path": "/conditions",      "breadcrumb": "Conditions générales" },
+    { "file": "confidentialite.html", "path": "/confidentialite", "breadcrumb": "Politique de confidentialité" },
+    { "file": "suivi.html",           "path": "/suivi",           "breadcrumb": "Suivre ma commande", "robots": "noindex, follow" },
+    { "file": "retour-paiement.html", "path": "/retour-paiement", "robots": "noindex, follow" }
+  ]
+}

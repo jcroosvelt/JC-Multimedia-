@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "online.jcmultimedia.jc_admin",
+      "sha256_cert_fingerprints": [
+        "C6:A5:70:AA:9C:40:11:64:E2:FC:E4:A4:9E:48:95:C1:8F:EC:A8:52:37:71:47:36:EB:AD:5D:12:D9:0B:BB:36"
+      ]
+    }
+  }
+]
