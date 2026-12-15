@@ -15,7 +15,7 @@ const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,120}$/i;
 const ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 const SECTIONS = new Set(["boutique", "services"]);
 
-function loadTemplate() {
+function loadTemplateFromDisk() {
   const candidates = [
     path.join(process.cwd(), "article.html"),
     path.join(__dirname, "..", "article.html"),
@@ -23,7 +23,23 @@ function loadTemplate() {
   for (const f of candidates) {
     try { return fs.readFileSync(f, "utf8"); } catch (_) { /* on essaie le suivant */ }
   }
-  throw new Error("article.html introuvable");
+  return null;
+}
+
+// Plan de secours : si le fichier n'est pas embarqué avec la fonction, on relit la page
+// statique /article.html sur le même site (hôtes de confiance uniquement).
+async function loadTemplate(req) {
+  const disk = loadTemplateFromDisk();
+  if (disk) return disk;
+  const host = String((req.headers && req.headers.host) || "");
+  if (!/^([a-z0-9-]+\.)*(vercel\.app|jcmultimedia\.online)$/i.test(host)) throw new Error("hôte non autorisé");
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 3000);
+  try {
+    const resp = await fetch(`https://${host}/article.html`, { signal: ctrl.signal });
+    if (!resp.ok) throw new Error("article.html " + resp.status);
+    return await resp.text();
+  } finally { clearTimeout(timer); }
 }
 
 // Retire les balises que headBlock() va remplacer (le JSON-LD existant du site est conservé).
@@ -63,7 +79,7 @@ module.exports = async (req, res) => {
   const id = typeof q.id === "string" ? q.id : "";
 
   let template;
-  try { template = loadTemplate(); } catch (e) { res.statusCode = 500; return res.end("Template indisponible"); }
+  try { template = await loadTemplate(req); } catch (e) { console.error("article: gabarit indisponible:", String(e).slice(0, 150)); res.statusCode = 500; return res.end("Template indisponible"); }
 
   const notFound = () => {
     const block = seo.headBlock({

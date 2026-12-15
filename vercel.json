@@ -163,6 +163,15 @@
           "value": "public, max-age=86400, stale-while-revalidate=604800"
         }
       ]
+    },
+    {
+      "source": "/article.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
     }
   ],
   "functions": {
@@ -229,11 +238,6 @@
     {
       "source": "/admin.html",
       "destination": "/admin",
-      "permanent": true
-    },
-    {
-      "source": "/article.html",
-      "destination": "/boutique",
       "permanent": true
     }
   ]
