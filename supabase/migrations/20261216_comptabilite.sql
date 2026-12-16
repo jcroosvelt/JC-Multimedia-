@@ -498,3 +498,10 @@ do $$ declare f text; begin
 end $$;
 grant select on public.fin_account_balances, public.fin_invoice_status to authenticated;
 revoke all on public.fin_account_balances, public.fin_invoice_status from anon;
+
+-- ============ (3) Justificatifs : stockage privé, sans modification ni suppression ============
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('fin-documents', 'fin-documents', false, 5242880, array['image/jpeg','image/png','image/webp','application/pdf'])
+on conflict (id) do nothing;
+create policy "fin docs read" on storage.objects for select to authenticated using (bucket_id = 'fin-documents' and public.fin_can('fin.read'));
+create policy "fin docs upload" on storage.objects for insert to authenticated with check (bucket_id = 'fin-documents' and (public.fin_can('fin.income') or public.fin_can('fin.expense') or public.fin_can('fin.invoice')));

@@ -2258,7 +2258,7 @@ async function adminLogout(){
   const em = document.getElementById('adminEmailInput'); if(em) em.value = '';
 }
 function showAdminTab(name){
-  ['dashboard','home','catalog','content','banner','portfolio','reviews','promos','whatsapp','orders','paylinks','recus','files','customers','settings'].forEach(t=>{
+  ['dashboard','fin-dashboard','fin-income','fin-expense','fin-accounts','fin-transfers','fin-receivables','fin-payables','fin-invoices','fin-reports','fin-journal','home','catalog','content','banner','portfolio','reviews','promos','whatsapp','orders','paylinks','recus','files','customers','settings'].forEach(t=>{
     const panel = document.getElementById('adminTab-'+t);
     if(panel) panel.style.display = (t===name) ? 'block' : 'none';
   });
@@ -2270,6 +2270,7 @@ function showAdminTab(name){
   if(typeof admCloseSide === 'function') admCloseSide();
   if(name==='dashboard') renderAdminDashboard();
   if(name==='home' && typeof renderAdminHome === 'function') renderAdminHome();
+  if(name.indexOf('fin-')===0 && typeof renderAdminFin === 'function') renderAdminFin(name);
   if(name==='catalog') renderAdminCatalog();
   if(name==='content') renderAdminContent();
   if(name==='banner') renderAdminBanner();
