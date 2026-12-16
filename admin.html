@@ -138,6 +138,7 @@
         <button class="admin-tab adm-link" data-tab="recus" data-label="Reçus" onclick="showAdminTab('recus')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg><span>Reçus</span></button>
         <button class="admin-tab adm-link" data-tab="customers" data-label="Clients" onclick="showAdminTab('customers')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M17 4a4 4 0 0 1 0 8M22 21a6 6 0 0 0-4-5.6"/></svg><span>Clients</span></button>
       <div class="adm-group">Boutique & site</div>
+        <button class="admin-tab adm-link" data-tab="home" data-label="Accueil" onclick="showAdminTab('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</button>
         <button class="admin-tab adm-link" data-tab="catalog" data-label="Catalogue" onclick="showAdminTab('catalog')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8l9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>Catalogue</span></button>
         <button class="admin-tab adm-link" data-tab="promos" data-label="Codes promo" onclick="showAdminTab('promos')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Codes promo</span></button>
         <button class="admin-tab adm-link" data-tab="banner" data-label="Bannière" onclick="showAdminTab('banner')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5L5 20"/></svg><span>Bannière</span></button>
@@ -176,6 +177,7 @@
       </header>
 
     <div id="adminTab-dashboard" class="admin-tab-panel"></div>
+    <div id="adminTab-home" class="admin-tab-panel" style="display:none;"></div>
     <div id="adminTab-catalog" class="admin-tab-panel" style="display:none;"></div>
     <div id="adminTab-content" class="admin-tab-panel" style="display:none;"></div>
     <div id="adminTab-banner" class="admin-tab-panel" style="display:none;"></div>
@@ -268,9 +270,10 @@
   <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4L9.9 8c-.2-.4-.4-.3-.6-.3h-.5c-.2 0-.4.1-.7.3-.2.2-.9.9-.9 2.1 0 1.2.9 2.4 1 2.6.1.2 1.8 2.8 4.4 3.8.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg>
 </a>
 
-<script src="/app.js?v=1794495411"></script>
+<script src="/app.js?v=1797379635"></script>
 <script src="/logo-assets.js"></script>
 <script src="/recu.js?v=11"></script>
+<script src="/admin-accueil.js?v=1"></script>
 <button id="adminInstallBtn" class="btn btn-primary" style="display:none; position:fixed; left:16px; bottom:18px; z-index:60; box-shadow:0 8px 22px rgba(11,33,88,.25);" onclick="adminInstallApp()">📲 Installer l'app admin</button>
 <script>
 /* Habillage de l'admin : logo, date du jour, menu latéral sur téléphone */

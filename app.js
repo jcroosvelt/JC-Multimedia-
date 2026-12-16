@@ -2258,7 +2258,7 @@ async function adminLogout(){
   const em = document.getElementById('adminEmailInput'); if(em) em.value = '';
 }
 function showAdminTab(name){
-  ['dashboard','catalog','content','banner','portfolio','reviews','promos','whatsapp','orders','paylinks','recus','files','customers','settings'].forEach(t=>{
+  ['dashboard','home','catalog','content','banner','portfolio','reviews','promos','whatsapp','orders','paylinks','recus','files','customers','settings'].forEach(t=>{
     const panel = document.getElementById('adminTab-'+t);
     if(panel) panel.style.display = (t===name) ? 'block' : 'none';
   });
@@ -2269,6 +2269,7 @@ function showAdminTab(name){
   if(admTitle && admLink) admTitle.textContent = admLink.dataset.label || admLink.textContent.trim();
   if(typeof admCloseSide === 'function') admCloseSide();
   if(name==='dashboard') renderAdminDashboard();
+  if(name==='home' && typeof renderAdminHome === 'function') renderAdminHome();
   if(name==='catalog') renderAdminCatalog();
   if(name==='content') renderAdminContent();
   if(name==='banner') renderAdminBanner();
