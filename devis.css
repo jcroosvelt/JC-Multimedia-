@@ -1,0 +1,50 @@
+/* Panier de devis — reprend les couleurs du site (bleu nuit / bordeaux). */
+.dv-add,.dv-add-link{background:none;border:0;padding:0;font:inherit;cursor:pointer;color:var(--amber);font-weight:600;font-size:.93rem;text-align:left;}
+.vt-service .dv-add{margin:0 18px 6px;display:block;}
+.vt-service .dv-add.added{color:#1f7a45;}
+.vt-service .dv-add:hover{text-decoration:underline;}
+.nav-devis{position:relative;}
+.dv-badge{display:inline-block;min-width:18px;padding:0 5px;margin-left:5px;border-radius:9px;background:var(--amber);color:#fff;font-size:.7rem;line-height:18px;text-align:center;vertical-align:middle;}
+.dv-badge[hidden]{display:none;}
+.dv-pill{position:fixed;left:16px;bottom:18px;z-index:70;background:var(--amber);color:#fff;border:0;border-radius:999px;padding:12px 18px;font:600 .95rem/1 inherit;box-shadow:0 8px 22px rgba(11,33,88,.28);cursor:pointer;}
+.dv-pill[hidden]{display:none;}
+.dv-modal{position:fixed;inset:0;z-index:200;background:rgba(8,18,45,.6);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:20px 12px;}
+.dv-modal[hidden]{display:none;}
+.dv-box{position:relative;background:#fff;color:#1b2440;border-radius:14px;width:100%;max-width:640px;padding:22px 18px 24px;outline:none;box-shadow:0 20px 60px rgba(0,0,0,.35);}
+.dv-box h2{margin:0 36px 12px 0;font-size:1.3rem;color:#0B2158;}
+.dv-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border:0;background:#eef1f8;border-radius:50%;font-size:1.05rem;cursor:pointer;}
+.dv-tabs{display:flex;gap:6px;margin-bottom:14px;border-bottom:1px solid #dfe4f0;}
+.dv-tabs button{border:0;background:none;padding:10px 12px;font:600 .92rem/1 inherit;color:#5a6580;cursor:pointer;border-bottom:3px solid transparent;}
+.dv-tabs button[aria-selected="true"]{color:#0B2158;border-bottom-color:var(--amber);}
+.dv-list{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:10px;}
+.dv-item{border:1px solid #dfe4f0;border-radius:10px;padding:10px 12px;background:#f8f9fd;}
+.dv-item-h{display:flex;justify-content:space-between;gap:8px;align-items:center;}
+.dv-rm{border:0;background:none;color:#8a1f1f;font-size:1rem;cursor:pointer;padding:6px 8px;}
+.dv-item-b{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;}
+.dv-qty{display:inline-flex;align-items:center;border:1px solid #c9d1e6;border-radius:8px;background:#fff;}
+.dv-qty button{width:38px;height:38px;border:0;background:none;font-size:1.2rem;cursor:pointer;}
+.dv-qty input{width:56px;height:38px;border:0;text-align:center;font:inherit;background:none;-moz-appearance:textfield;}
+.dv-note{flex:1 1 200px;min-width:0;height:38px;border:1px solid #c9d1e6;border-radius:8px;padding:0 10px;font:inherit;background:#fff;}
+.dv-empty{color:#5a6580;padding:8px 0;}
+.dv-add-row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px;}
+.dv-add-row select,.dv-add-row input{flex:1 1 200px;height:42px;border:1px solid #c9d1e6;border-radius:8px;padding:0 10px;font:inherit;background:#fff;}
+.dv-add-row [hidden]{display:none;}
+.dv-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;}
+@media(max-width:520px){.dv-grid{grid-template-columns:1fr;}}
+.dv-box .form-field{margin-bottom:12px;}
+.dv-box label{display:block;font-weight:600;font-size:.87rem;margin-bottom:4px;}
+.dv-box input[type=text],.dv-box input[type=tel],.dv-box input[type=email],.dv-box textarea{width:100%;box-sizing:border-box;border:1px solid #c9d1e6;border-radius:8px;padding:10px;font:inherit;background:#fff;}
+.dv-hint{font-size:.85rem;color:#5a6580;margin:6px 0 12px;}
+.dv-btn{background:#eef1f8;color:#0B2158;border:0;border-radius:10px;padding:12px 16px;font-weight:600;cursor:pointer;}
+.dv-send{display:inline-block;background:#0B2158;color:#fff;border:0;border-radius:10px;padding:13px 18px;font-weight:600;cursor:pointer;text-decoration:none;text-align:center;}
+.dv-send:disabled{opacity:.6;}
+.dv-status{margin:10px 0 0;font-size:.92rem;min-height:1.2em;}
+.dv-status.ok{color:#1f7a45;}.dv-status.err{color:#a02323;}
+.dv-done{text-align:center;}
+.dv-ok{font-weight:700;color:#1f7a45;font-size:1.05rem;}
+.dv-ref{font:700 1.7rem/1.2 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#0B2158;background:#eef1f8;border-radius:10px;padding:12px;margin:4px 0 10px;}
+.dv-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.dv-track ul{padding-left:18px;}
+.dv-badge-st{display:inline-block;padding:2px 10px;border-radius:999px;background:#eef1f8;font-weight:600;font-size:.85rem;}
+.st-quoted,.st-accepted{background:#dcf3e5;color:#1f7a45;}.st-refused{background:#f8e0e0;color:#a02323;}
+.dv-pubnote{background:#fff7e6;border-left:4px solid var(--amber);padding:10px 12px;border-radius:6px;}

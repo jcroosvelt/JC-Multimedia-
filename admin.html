@@ -140,6 +140,7 @@
         <button class="admin-tab adm-link" data-tab="customers" data-label="Clients" onclick="showAdminTab('customers')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M17 4a4 4 0 0 1 0 8M22 21a6 6 0 0 0-4-5.6"/></svg><span>Clients</span></button>
       <div class="adm-group">Boutique & site</div>
         <button class="admin-tab adm-link" data-tab="home" data-label="Accueil" onclick="showAdminTab('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</button>
+        <button class="admin-tab adm-link" data-tab="quotes" data-label="Devis" onclick="showAdminTab('quotes')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/></svg>Devis</button>
         <button class="admin-tab adm-link" data-tab="catalog" data-label="Catalogue" onclick="showAdminTab('catalog')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8l9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>Catalogue</span></button>
         <button class="admin-tab adm-link" data-tab="promos" data-label="Codes promo" onclick="showAdminTab('promos')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Codes promo</span></button>
         <button class="admin-tab adm-link" data-tab="banner" data-label="Bannière" onclick="showAdminTab('banner')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5L5 20"/></svg><span>Bannière</span></button>
@@ -190,6 +191,7 @@
 
     <div id="adminTab-dashboard" class="admin-tab-panel"></div>
     <div id="adminTab-home" class="admin-tab-panel" style="display:none;"></div>
+    <div id="adminTab-quotes" class="admin-tab-panel" style="display:none;"></div>
     <div id="adminTab-fin-dashboard" class="admin-tab-panel" style="display:none;"></div>
     <div id="adminTab-fin-income" class="admin-tab-panel" style="display:none;"></div>
     <div id="adminTab-fin-expense" class="admin-tab-panel" style="display:none;"></div>
@@ -296,6 +298,7 @@
 <script src="/logo-assets.js"></script>
 <script src="/recu.js?v=11"></script>
 <script src="/admin-accueil.js?v=1"></script>
+<script src="/admin-devis.js?v=1"></script>
 <script src="/compta.js?v=1"></script>
 <button id="adminInstallBtn" class="btn btn-primary" style="display:none; position:fixed; left:16px; bottom:18px; z-index:60; box-shadow:0 8px 22px rgba(11,33,88,.25);" onclick="adminInstallApp()">📲 Installer l'app admin</button>
 <script>

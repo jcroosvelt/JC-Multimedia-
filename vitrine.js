@@ -53,6 +53,7 @@
         var media = img ? '<img src="' + esc(img) + '" alt="' + esc(s.title) + '" loading="lazy" decoding="async">' : ICON;
         return '<article class="vt-card vt-service" data-reveal><div class="vt-service-media"' + (img ? '' : ' aria-hidden="true"') + '>' + media + '</div>'
           + '<h3>' + esc(s.title) + '</h3><p>' + esc(s.description) + '</p>'
+          + '<button type="button" class="dv-add" data-dv-add="' + esc(s.title) + '">+ Ajouter au devis</button>'
           + '<a class="vt-link" href="#contact" data-service="' + esc(s.title) + '">Demander des renseignements →</a></article>';
       }).join('');
       reveal();

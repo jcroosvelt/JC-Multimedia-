@@ -42,6 +42,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/vitrine.css">
+<link rel="stylesheet" href="/devis.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <!-- seo:extra -->
 <meta property="og:locale" content="fr_FR">
@@ -89,6 +90,7 @@
       <a href="#services">Services</a>
       <a href="#realisations">Réalisations</a>
       <a href="/boutique" class="vt-nav-shop">Boutique</a>
+      <a href="#devis" data-dv-open class="nav-devis">Devis<span class="dv-badge" data-dv-count hidden>0</span></a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-actions">
@@ -110,6 +112,7 @@
     <a href="#services" onclick="closeDrawer()">Services</a>
     <a href="#realisations" onclick="closeDrawer()">Réalisations</a>
     <a href="/boutique">Boutique</a>
+    <a href="#devis" data-dv-open>Demander un devis <span class="dv-badge" data-dv-count hidden>0</span></a>
     <a href="#contact" onclick="closeDrawer()">Contact</a>
     <a href="/promotions">Promotions</a>
     <a href="/suivi">Suivre ma commande</a>
@@ -135,6 +138,7 @@
     <p class="vt-lead" data-home-key="home_hero_text">Nous accompagnons les particuliers, les entrepreneurs et les organisations dans la valorisation de leur image grâce à des solutions créatives, graphiques et publicitaires.</p>
     <div class="vt-cta">
       <a class="btn vt-btn-solid" href="#services">Découvrir nos services</a>
+      <a class="btn vt-btn-outline" href="#devis" data-dv-open>Demander un devis</a>
       <a class="btn vt-btn-outline" href="/boutique">Visiter notre boutique</a>
     </div>
   </div>
@@ -169,60 +173,70 @@
         <div class="vt-service-media" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div>
         <h3>Design graphique</h3>
         <p>Logos, identités visuelles, affiches et visuels sur mesure pour valoriser votre image.</p>
+        <button type="button" class="dv-add" data-dv-add="Design graphique">+ Ajouter au devis</button>
         <a class="vt-link" href="#contact" data-service="Design graphique">Demander des renseignements →</a>
       </article>
       <article class="vt-card vt-service" data-reveal>
         <div class="vt-service-media" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
         <h3>Photographie</h3>
         <p>Photos de produits, de portraits et d&#x27;événements, réalisées avec soin pour vos supports de communication.</p>
+        <button type="button" class="dv-add" data-dv-add="Photographie">+ Ajouter au devis</button>
         <a class="vt-link" href="#contact" data-service="Photographie">Demander des renseignements →</a>
       </article>
       <article class="vt-card vt-service" data-reveal>
         <div class="vt-service-media" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 15l4-4 4 4 3-3 5 5"/></svg></div>
         <h3>Tableaux PVC personnalisés</h3>
         <p>Vos photos et vos visuels imprimés sur tableau PVC, légers et résistants, prêts à accrocher.</p>
+        <button type="button" class="dv-add" data-dv-add="Tableaux PVC personnalisés">+ Ajouter au devis</button>
         <a class="vt-link" href="#contact" data-service="Tableaux PVC personnalisés">Demander des renseignements →</a>
       </article>
       <article class="vt-card vt-service" data-reveal>
         <div class="vt-service-media" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h11v9a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 8h2a2 2 0 0 1 0 5h-2"/></svg></div>
         <h3>Mugs et tumblers personnalisés</h3>
         <p>Mugs et tumblers à vos couleurs : cadeaux, souvenirs et objets promotionnels uniques.</p>
+        <button type="button" class="dv-add" data-dv-add="Mugs et tumblers personnalisés">+ Ajouter au devis</button>
         <a class="vt-link" href="#contact" data-service="Mugs et tumblers personnalisés">Demander des renseignements →</a>
       </article>
       <article class="vt-card vt-service" data-reveal>
         <div class="vt-service-media" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
         <h3>Impression publicitaire</h3>
         <p>Flyers, cartes de visite, affiches et supports publicitaires pour votre activité.</p>
+        <button type="button" class="dv-add" data-dv-add="Impression publicitaire">+ Ajouter au devis</button>
         <a class="vt-link" href="#contact" data-service="Impression publicitaire">Demander des renseignements →</a>
       </article>
       <article class="vt-card vt-service" data-reveal>
         <div class="vt-service-media" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v12H5zM9 15v6M15 15v6M3 21h18"/></svg></div>
         <h3>Bannières et Roll-up</h3>
         <p>Bannières et roll-up grand format pour vos événements, vitrines et points de vente.</p>
+        <button type="button" class="dv-add" data-dv-add="Bannières et Roll-up">+ Ajouter au devis</button>
         <a class="vt-link" href="#contact" data-service="Bannières et Roll-up">Demander des renseignements →</a>
       </article>
       <article class="vt-card vt-service" data-reveal>
         <div class="vt-service-media" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l-5 4 3 3 2-1v12h8V9l2 1 3-3-5-4a4 4 0 0 1-8 0z"/></svg></div>
         <h3>Impression DTF</h3>
         <p>Transfert DTF pour personnaliser textiles et vêtements avec des visuels détaillés et colorés.</p>
+        <button type="button" class="dv-add" data-dv-add="Impression DTF">+ Ajouter au devis</button>
         <a class="vt-link" href="#contact" data-service="Impression DTF">Demander des renseignements →</a>
       </article>
       <article class="vt-card vt-service" data-reveal>
         <div class="vt-service-media" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v8H3z"/><path d="M7 12h10"/></svg></div>
         <h3>Enseignes publicitaires</h3>
         <p>Enseignes sur mesure pour donner de la visibilité à votre entreprise.</p>
+        <button type="button" class="dv-add" data-dv-add="Enseignes publicitaires">+ Ajouter au devis</button>
         <a class="vt-link" href="#contact" data-service="Enseignes publicitaires">Demander des renseignements →</a>
       </article>
       <article class="vt-card vt-service" data-reveal>
         <div class="vt-service-media" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg></div>
         <h3>Supports de communication visuelle</h3>
         <p>Calendriers, brochures et supports imprimés cohérents avec l&#x27;identité de votre marque.</p>
+        <button type="button" class="dv-add" data-dv-add="Supports de communication visuelle">+ Ajouter au devis</button>
         <a class="vt-link" href="#contact" data-service="Supports de communication visuelle">Demander des renseignements →</a>
       </article>
       <article class="vt-card vt-service" data-reveal>
         <div class="vt-service-media" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5L5.5 21l2-7.5L2 9h7z"/></svg></div>
         <h3>Création de visuels pour entreprises et événements</h3>
         <p>Visuels et affiches pour vos lancements, promotions et événements, adaptés à l&#x27;impression et aux réseaux sociaux.</p>
+        <button type="button" class="dv-add" data-dv-add="Création de visuels pour entreprises et événements">+ Ajouter au devis</button>
         <a class="vt-link" href="#contact" data-service="Création de visuels pour entreprises et événements">Demander des renseignements →</a>
       </article>
     </div>
@@ -386,6 +400,7 @@
 
 <script src="/app.js?v=1794486337"></script>
 <script src="/logo-assets.js"></script>
+<script src="/devis.js?v=1"></script>
 <script src="/vitrine.js"></script>
 </body>
 </html>
