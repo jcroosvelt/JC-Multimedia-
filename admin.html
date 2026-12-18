@@ -45,6 +45,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Poppins:wght@400;500;600;700;800&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=1794486337">
+<link rel="stylesheet" href="/compta.css?v=1">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <meta name="robots" content="noindex, nofollow">
 </head>
@@ -138,6 +139,7 @@
         <button class="admin-tab adm-link" data-tab="recus" data-label="Reçus" onclick="showAdminTab('recus')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg><span>Reçus</span></button>
         <button class="admin-tab adm-link" data-tab="customers" data-label="Clients" onclick="showAdminTab('customers')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M17 4a4 4 0 0 1 0 8M22 21a6 6 0 0 0-4-5.6"/></svg><span>Clients</span></button>
       <div class="adm-group">Boutique & site</div>
+        <button class="admin-tab adm-link" data-tab="home" data-label="Accueil" onclick="showAdminTab('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</button>
         <button class="admin-tab adm-link" data-tab="catalog" data-label="Catalogue" onclick="showAdminTab('catalog')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8l9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>Catalogue</span></button>
         <button class="admin-tab adm-link" data-tab="promos" data-label="Codes promo" onclick="showAdminTab('promos')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Codes promo</span></button>
         <button class="admin-tab adm-link" data-tab="banner" data-label="Bannière" onclick="showAdminTab('banner')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5L5 20"/></svg><span>Bannière</span></button>
@@ -145,6 +147,17 @@
         <button class="admin-tab adm-link" data-tab="content" data-label="Contenu" onclick="showAdminTab('content')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><span>Contenu</span></button>
         <button class="admin-tab adm-link" data-tab="reviews" data-label="Avis" onclick="showAdminTab('reviews')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><span>Avis</span></button>
         <button class="admin-tab adm-link" data-tab="files" data-label="Fichiers" onclick="showAdminTab('files')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 11.1 12.2 20.3a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.8 1.8 0 0 1-2.6-2.6l8.5-8.5"/></svg><span>Fichiers</span></button>
+      <div class="adm-group">Comptabilité</div>
+        <button class="admin-tab adm-link" data-tab="fin-dashboard" data-label="Tableau de bord financier" onclick="showAdminTab('fin-dashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg>Tableau de bord financier</button>
+        <button class="admin-tab adm-link" data-tab="fin-income" data-label="Recettes" onclick="showAdminTab('fin-income')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Recettes</button>
+        <button class="admin-tab adm-link" data-tab="fin-expense" data-label="Dépenses" onclick="showAdminTab('fin-expense')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>Dépenses</button>
+        <button class="admin-tab adm-link" data-tab="fin-accounts" data-label="Comptes et trésorerie" onclick="showAdminTab('fin-accounts')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3zM3 11h18M7 15h3"/></svg>Comptes et trésorerie</button>
+        <button class="admin-tab adm-link" data-tab="fin-transfers" data-label="Transferts" onclick="showAdminTab('fin-transfers')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>Transferts</button>
+        <button class="admin-tab adm-link" data-tab="fin-receivables" data-label="Créances clients" onclick="showAdminTab('fin-receivables')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg>Créances clients</button>
+        <button class="admin-tab adm-link" data-tab="fin-payables" data-label="Dettes fournisseurs" onclick="showAdminTab('fin-payables')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg>Dettes fournisseurs</button>
+        <button class="admin-tab adm-link" data-tab="fin-invoices" data-label="Factures et reçus" onclick="showAdminTab('fin-invoices')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg>Factures et reçus</button>
+        <button class="admin-tab adm-link" data-tab="fin-reports" data-label="Rapports" onclick="showAdminTab('fin-reports')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Rapports</button>
+        <button class="admin-tab adm-link" data-tab="fin-journal" data-label="Journal des opérations" onclick="showAdminTab('fin-journal')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h4"/></svg>Journal des opérations</button>
       <div class="adm-group">Outils</div>
         <button class="admin-tab adm-link" data-tab="whatsapp" data-label="WhatsApp marketing" onclick="showAdminTab('whatsapp')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg><span>WhatsApp marketing</span></button>
         <button class="admin-tab adm-link" data-tab="settings" data-label="Réglages" onclick="showAdminTab('settings')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Réglages</span></button>
@@ -176,6 +189,17 @@
       </header>
 
     <div id="adminTab-dashboard" class="admin-tab-panel"></div>
+    <div id="adminTab-home" class="admin-tab-panel" style="display:none;"></div>
+    <div id="adminTab-fin-dashboard" class="admin-tab-panel" style="display:none;"></div>
+    <div id="adminTab-fin-income" class="admin-tab-panel" style="display:none;"></div>
+    <div id="adminTab-fin-expense" class="admin-tab-panel" style="display:none;"></div>
+    <div id="adminTab-fin-accounts" class="admin-tab-panel" style="display:none;"></div>
+    <div id="adminTab-fin-transfers" class="admin-tab-panel" style="display:none;"></div>
+    <div id="adminTab-fin-receivables" class="admin-tab-panel" style="display:none;"></div>
+    <div id="adminTab-fin-payables" class="admin-tab-panel" style="display:none;"></div>
+    <div id="adminTab-fin-invoices" class="admin-tab-panel" style="display:none;"></div>
+    <div id="adminTab-fin-reports" class="admin-tab-panel" style="display:none;"></div>
+    <div id="adminTab-fin-journal" class="admin-tab-panel" style="display:none;"></div>
     <div id="adminTab-catalog" class="admin-tab-panel" style="display:none;"></div>
     <div id="adminTab-content" class="admin-tab-panel" style="display:none;"></div>
     <div id="adminTab-banner" class="admin-tab-panel" style="display:none;"></div>
@@ -268,9 +292,11 @@
   <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4L9.9 8c-.2-.4-.4-.3-.6-.3h-.5c-.2 0-.4.1-.7.3-.2.2-.9.9-.9 2.1 0 1.2.9 2.4 1 2.6.1.2 1.8 2.8 4.4 3.8.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg>
 </a>
 
-<script src="/app.js?v=1794495411"></script>
+<script src="/app.js?v=1797423651"></script>
 <script src="/logo-assets.js"></script>
 <script src="/recu.js?v=11"></script>
+<script src="/admin-accueil.js?v=1"></script>
+<script src="/compta.js?v=1"></script>
 <button id="adminInstallBtn" class="btn btn-primary" style="display:none; position:fixed; left:16px; bottom:18px; z-index:60; box-shadow:0 8px 22px rgba(11,33,88,.25);" onclick="adminInstallApp()">📲 Installer l'app admin</button>
 <script>
 /* Habillage de l'admin : logo, date du jour, menu latéral sur téléphone */

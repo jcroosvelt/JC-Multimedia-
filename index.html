@@ -41,6 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/vitrine.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <!-- seo:extra -->
 <meta property="og:locale" content="fr_FR">
@@ -53,7 +54,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"JC Multimedia","url":"https://www.jcmultimedia.online/","inLanguage":"fr"}</script>
 <!-- /seo:extra -->
 </head>
-<body data-page="home">
+<body data-page="home" class="vt-page">
 
 <div class="topstrip">
   <a href="https://www.instagram.com/jcmultimediaht?igsi=MXJiNzlyMmp0aXBkaQ==" data-social="instagram" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
@@ -82,6 +83,14 @@
       <div class="mark"><img id="headerBadgeImg" src="" alt="JC Multimedia"></div>
       <div class="name">JC MULTIMEDIA<span>CREATIVE DIGITAL STUDIO</span></div>
     </a>
+    <nav class="vt-nav" aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a>
+      <a href="#apropos">À propos</a>
+      <a href="#services">Services</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="/boutique" class="vt-nav-shop">Boutique</a>
+      <a href="#contact">Contact</a>
+    </nav>
     <div class="nav-actions">
       <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
       <button class="icon-btn" onclick="openCart()" aria-label="Panier">
@@ -96,14 +105,15 @@
 <div class="drawer" id="drawer">
   <button class="drawer-close" onclick="closeDrawer()">✕</button>
   <nav>
+    <a href="#accueil" onclick="closeDrawer()">Accueil</a>
+    <a href="#apropos" onclick="closeDrawer()">À propos</a>
+    <a href="#services" onclick="closeDrawer()">Services</a>
+    <a href="#realisations" onclick="closeDrawer()">Réalisations</a>
     <a href="/boutique">Boutique</a>
-    <a href="/services">Services</a>
+    <a href="#contact" onclick="closeDrawer()">Contact</a>
     <a href="/promotions">Promotions</a>
-    <a href="/#apropos">À propos</a>
-    <a href="/faq">FAQ</a>
-    <a href="/portfolio">Portfolio</a>
     <a href="/suivi">Suivre ma commande</a>
-    <a href="/#contact">Contact</a>
+    <a href="/faq">FAQ</a>
   </nav>
 </div>
 
@@ -116,79 +126,190 @@
   <div class="slideshow-dots" id="slideshowDots"></div>
 </section>
 
-<section class="hero">
-  <div>
-    <div class="eyebrow">Port-au-Prince</div>
-    <h1 id="heroTitleText">Impression, personnalisation, graphisme, brandmark — <em>tout pour vous plaire</em>.</h1>
-    <p id="heroSubtitleText">Matériels informatiques, matériels de personnalisation, services de création de site web, conception et installation de banderoles (banners), et bien plus. Commandez en quelques clics, finalisez sur WhatsApp.</p>
-    <div style="display:flex; gap:12px; flex-wrap:wrap;">
-      <a class="btn btn-primary" href="/boutique">Voir la boutique</a>
-      <a class="btn btn-ghost" href="/services">Nos services</a>
+<main id="vt-main">
+<section class="vt-hero" id="accueil">
+  <div class="vt-hero-in">
+    <p class="vt-eyebrow">Port-au-Prince · Haïti</p>
+    <h1 data-home-key="home_hero_title">JC Multimedia — Creative Digital Studio</h1>
+    <p class="vt-slogan" data-home-key="home_hero_slogan">Elevate your image</p>
+    <p class="vt-lead" data-home-key="home_hero_text">Nous accompagnons les particuliers, les entrepreneurs et les organisations dans la valorisation de leur image grâce à des solutions créatives, graphiques et publicitaires.</p>
+    <div class="vt-cta">
+      <a class="btn vt-btn-solid" href="#services">Découvrir nos services</a>
+      <a class="btn vt-btn-outline" href="/boutique">Visiter notre boutique</a>
     </div>
   </div>
-  <div class="hero-visual">
-    <div class="badge-big"><img id="heroBadgeImg" src="" alt="JC Multimedia"></div>
-    <div class="bigeq" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-    </div>
+  <div class="vt-hero-visual" aria-hidden="true">
+    <div class="vt-badge"><img id="heroBadgeImg" src="" alt=""></div>
+    <div class="vt-ring vt-ring-a"></div><div class="vt-ring vt-ring-b"></div>
   </div>
 </section>
 
-<section class="section" id="promoSection" style="display:none;">
-  <div class="section-head">
+<section class="vt-section" id="apropos">
+  <div class="vt-wrap vt-about">
     <div>
-      <h2>Actuellement en spécial</h2>
-      <div class="tag">Pour un temps limité</div>
+      <p class="vt-kicker">Qui sommes-nous</p>
+      <h2 data-home-key="home_about_title">À propos de JC Multimedia</h2>
+      <p class="vt-prose" data-home-key="home_about_text">JC Multimedia est un studio créatif spécialisé dans la conception graphique, la communication visuelle, la photographie et les solutions publicitaires personnalisées. Basés à Port-au-Prince, nous accompagnons nos clients, de l'idée au support final.</p>
     </div>
+    <ul class="vt-values">
+      <li data-reveal><strong>Créativité</strong><span>Des idées pensées pour mettre votre image en valeur.</span></li>
+      <li data-reveal><strong>Qualité du travail</strong><span>Le soin du détail, du design jusqu'à la finition.</span></li>
+      <li data-reveal><strong>Professionnalisme</strong><span>Une démarche claire, du devis à la livraison.</span></li>
+      <li data-reveal><strong>Accompagnement</strong><span>Une équipe à l'écoute de vos besoins.</span></li>
+      <li data-reveal><strong>Diversité des solutions</strong><span>Design, photo, impression et personnalisation.</span></li>
+    </ul>
   </div>
-  <div class="promo-carousel" id="promoGrid"></div>
 </section>
 
-<section class="section" id="boutique">
-  <div class="section-head">
+<section class="vt-section vt-alt" id="services">
+  <div class="vt-wrap">
+    <div class="vt-head"><p class="vt-kicker">Ce que nous faisons</p><h2>Nos services</h2></div>
+    <div class="vt-grid vt-services" id="vtServices">
+      <article class="vt-card vt-service" data-reveal>
+        <div class="vt-service-media" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div>
+        <h3>Design graphique</h3>
+        <p>Logos, identités visuelles, affiches et visuels sur mesure pour valoriser votre image.</p>
+        <a class="vt-link" href="#contact" data-service="Design graphique">Demander des renseignements →</a>
+      </article>
+      <article class="vt-card vt-service" data-reveal>
+        <div class="vt-service-media" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+        <h3>Photographie</h3>
+        <p>Photos de produits, de portraits et d&#x27;événements, réalisées avec soin pour vos supports de communication.</p>
+        <a class="vt-link" href="#contact" data-service="Photographie">Demander des renseignements →</a>
+      </article>
+      <article class="vt-card vt-service" data-reveal>
+        <div class="vt-service-media" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 15l4-4 4 4 3-3 5 5"/></svg></div>
+        <h3>Tableaux PVC personnalisés</h3>
+        <p>Vos photos et vos visuels imprimés sur tableau PVC, légers et résistants, prêts à accrocher.</p>
+        <a class="vt-link" href="#contact" data-service="Tableaux PVC personnalisés">Demander des renseignements →</a>
+      </article>
+      <article class="vt-card vt-service" data-reveal>
+        <div class="vt-service-media" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h11v9a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 8h2a2 2 0 0 1 0 5h-2"/></svg></div>
+        <h3>Mugs et tumblers personnalisés</h3>
+        <p>Mugs et tumblers à vos couleurs : cadeaux, souvenirs et objets promotionnels uniques.</p>
+        <a class="vt-link" href="#contact" data-service="Mugs et tumblers personnalisés">Demander des renseignements →</a>
+      </article>
+      <article class="vt-card vt-service" data-reveal>
+        <div class="vt-service-media" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+        <h3>Impression publicitaire</h3>
+        <p>Flyers, cartes de visite, affiches et supports publicitaires pour votre activité.</p>
+        <a class="vt-link" href="#contact" data-service="Impression publicitaire">Demander des renseignements →</a>
+      </article>
+      <article class="vt-card vt-service" data-reveal>
+        <div class="vt-service-media" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v12H5zM9 15v6M15 15v6M3 21h18"/></svg></div>
+        <h3>Bannières et Roll-up</h3>
+        <p>Bannières et roll-up grand format pour vos événements, vitrines et points de vente.</p>
+        <a class="vt-link" href="#contact" data-service="Bannières et Roll-up">Demander des renseignements →</a>
+      </article>
+      <article class="vt-card vt-service" data-reveal>
+        <div class="vt-service-media" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l-5 4 3 3 2-1v12h8V9l2 1 3-3-5-4a4 4 0 0 1-8 0z"/></svg></div>
+        <h3>Impression DTF</h3>
+        <p>Transfert DTF pour personnaliser textiles et vêtements avec des visuels détaillés et colorés.</p>
+        <a class="vt-link" href="#contact" data-service="Impression DTF">Demander des renseignements →</a>
+      </article>
+      <article class="vt-card vt-service" data-reveal>
+        <div class="vt-service-media" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v8H3z"/><path d="M7 12h10"/></svg></div>
+        <h3>Enseignes publicitaires</h3>
+        <p>Enseignes sur mesure pour donner de la visibilité à votre entreprise.</p>
+        <a class="vt-link" href="#contact" data-service="Enseignes publicitaires">Demander des renseignements →</a>
+      </article>
+      <article class="vt-card vt-service" data-reveal>
+        <div class="vt-service-media" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg></div>
+        <h3>Supports de communication visuelle</h3>
+        <p>Calendriers, brochures et supports imprimés cohérents avec l&#x27;identité de votre marque.</p>
+        <a class="vt-link" href="#contact" data-service="Supports de communication visuelle">Demander des renseignements →</a>
+      </article>
+      <article class="vt-card vt-service" data-reveal>
+        <div class="vt-service-media" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5L5.5 21l2-7.5L2 9h7z"/></svg></div>
+        <h3>Création de visuels pour entreprises et événements</h3>
+        <p>Visuels et affiches pour vos lancements, promotions et événements, adaptés à l&#x27;impression et aux réseaux sociaux.</p>
+        <a class="vt-link" href="#contact" data-service="Création de visuels pour entreprises et événements">Demander des renseignements →</a>
+      </article>
+    </div>
+    <p class="vt-after"><a class="vt-link" href="/services">Voir aussi nos services sur mesure et devis →</a></p>
+  </div>
+</section>
+
+<section class="vt-section" id="realisations">
+  <div class="vt-wrap">
+    <div class="vt-head"><p class="vt-kicker">Notre travail</p><h2>Nos réalisations</h2></div>
+    <div class="vt-filters" id="vtFilters" role="group" aria-label="Catégories de réalisations"></div>
+    <div class="vt-gallery" id="vtGallery"><p class="vt-muted">Chargement des réalisations…</p></div>
+    <p class="vt-after"><a class="vt-link" href="/portfolio">Voir toutes nos réalisations →</a></p>
+  </div>
+</section>
+
+<section class="vt-section vt-alt" id="pourquoi">
+  <div class="vt-wrap">
+    <div class="vt-head"><p class="vt-kicker">Nos atouts</p><h2>Pourquoi choisir JC Multimedia ?</h2></div>
+    <div class="vt-grid vt-whys">
+      <div class="vt-why" data-reveal><span class="vt-why-n">01</span><h3>Un studio, plusieurs savoir-faire</h3><p>Design, photographie, impression et personnalisation réunis au même endroit.</p></div>
+      <div class="vt-why" data-reveal><span class="vt-why-n">02</span><h3>Des projets sur mesure</h3><p>Chaque réalisation est pensée selon vos besoins et votre identité visuelle.</p></div>
+      <div class="vt-why" data-reveal><span class="vt-why-n">03</span><h3>Boutique en ligne</h3><p>Commandez en ligne et payez par MonCash, NatCash ou carte bancaire.</p></div>
+      <div class="vt-why" data-reveal><span class="vt-why-n">04</span><h3>Suivi de commande</h3><p>Suivez l&#x27;état de votre commande à tout moment avec votre code de suivi.</p></div>
+      <div class="vt-why" data-reveal><span class="vt-why-n">05</span><h3>Deux points de vente</h3><p>À Pétion-Ville et à Carrefour, pour venir nous voir ou retirer votre commande.</p></div>
+      <div class="vt-why" data-reveal><span class="vt-why-n">06</span><h3>Une équipe joignable</h3><p>Discutez directement avec nous sur WhatsApp ou par le formulaire de contact.</p></div>
+    </div>
+    <div class="vt-shopband" data-reveal>
+      <div><h3>Notre boutique en ligne</h3><p>Matériel, objets à personnaliser et plus encore : commandez en quelques clics.</p></div>
+      <a class="btn vt-btn-solid" href="/boutique">Visiter notre boutique</a>
+    </div>
+  </div>
+</section>
+
+<section class="vt-section" id="avis">
+  <div class="vt-wrap">
+    <div class="vt-head"><p class="vt-kicker">Votre avis compte</p><h2>Avis de nos clients</h2></div>
+    <div class="vt-reviews">
+      <div class="review-form-card">
+        <div class="form-field"><label for="reviewName">Votre nom</label><input type="text" id="reviewName" placeholder="Votre nom"></div>
+        <div class="form-field"><label for="reviewComment">Votre commentaire</label><textarea id="reviewComment" rows="3" placeholder="Partagez votre expérience avec JC Multimedia"></textarea></div>
+        <button class="btn btn-primary" onclick="submitHomeReview()">Envoyer mon commentaire</button>
+        <p id="reviewFormMsg" class="card-sub" style="display:none;"></p>
+      </div>
+      <div id="homeReviewsList"></div>
+    </div>
+  </div>
+</section>
+
+<section class="vt-section" id="contact">
+  <div class="vt-wrap vt-contact">
     <div>
-      <h2>Boutique</h2>
-      <div class="tag">Nos produits</div>
+      <p class="vt-kicker">Parlons de votre projet</p>
+      <h2>Contact</h2>
+      <p class="vt-prose" data-home-key="home_contact_text">Une question, un devis, une idée ? Écrivez-nous : nous revenons vers vous.</p>
+      <ul class="vt-coords">
+        <li><span>Téléphone</span><a id="vtPhone" href="tel:+50937320330">+509 37 32 0330</a></li>
+        <li><span>WhatsApp</span><a id="vtWhatsapp" href="https://wa.me/50937320330" target="_blank" rel="noopener">Discuter sur WhatsApp</a></li>
+        <li><span>E-mail</span><a id="vtEmail" href="mailto:infos@jcmultimedia.com">infos@jcmultimedia.com</a></li>
+        <li><span>Site web</span><a href="https://www.jcmultimedia.online">www.jcmultimedia.online</a></li>
+        <li><span>Adresses</span><div id="vtAddresses">123, Rue Lambert, Juvénat, Pétion-Ville<br>10, Brochette 99, Carrefour</div></li>
+      </ul>
     </div>
+    <form class="vt-form" id="vtForm" novalidate>
+      <div class="form-field"><label for="vtName">Votre nom</label><input type="text" id="vtName" name="name" maxlength="120" autocomplete="name" required></div>
+      <div class="vt-two">
+        <div class="form-field"><label for="vtTel">Téléphone</label><input type="tel" id="vtTel" name="phone" maxlength="40" autocomplete="tel" inputmode="tel"></div>
+        <div class="form-field"><label for="vtMail">E-mail</label><input type="email" id="vtMail" name="email" maxlength="200" autocomplete="email"></div>
+      </div>
+      <p class="vt-hint">Indiquez au moins un téléphone ou un e-mail pour que nous puissions vous répondre.</p>
+      <div class="form-field"><label for="vtMsg">Votre message</label><textarea id="vtMsg" name="message" rows="5" maxlength="2000" required></textarea></div>
+      <div class="vt-hp" aria-hidden="true"><label>Ne pas remplir<input type="text" id="vtWebsite" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" class="btn vt-btn-solid" id="vtSend">Envoyer mon message</button>
+      <p class="vt-status" id="vtStatus" role="status" aria-live="polite"></p>
+    </form>
   </div>
-  <div class="grid grid-home" id="productGridHome"></div>
-  <div class="section-link"><a href="/boutique">Voir plus →</a></div>
 </section>
+</main>
 
-<section class="section" id="services">
-  <div class="section-head">
-    <div>
-      <h2>Nos services</h2>
-    </div>
-  </div>
-  <div class="grid grid-home" id="serviceGridHome"></div>
-  <div class="section-link"><a href="/services">Voir plus →</a></div>
-</section>
-
-<div id="apropos" class="section" style="padding-top:0;">
-  <div class="card" style="padding:26px; background:var(--surface2);">
-    <h3 style="margin-top:0;">À propos de JC Multimedia</h3>
-    <p id="aboutText" style="color:var(--muted); margin:0; max-width:70ch;">Basé à Port-au-Prince, JC Multimedia offre des services de branding, graphic design, web design, personnalisation, etc.</p>
-  </div>
+<div class="vt-lightbox" id="vtLightbox" role="dialog" aria-modal="true" aria-label="Agrandissement de la réalisation" hidden>
+  <button class="vt-lb-close" id="vtLbClose" aria-label="Fermer">✕</button>
+  <button class="vt-lb-nav vt-lb-prev" id="vtLbPrev" aria-label="Image précédente">‹</button>
+  <figure><img id="vtLbImg" src="" alt=""><figcaption id="vtLbCap"></figcaption></figure>
+  <button class="vt-lb-nav vt-lb-next" id="vtLbNext" aria-label="Image suivante">›</button>
 </div>
 
-<section class="section" id="avis">
-  <div class="section-head">
-    <div>
-      <h2>Avis de nos clients</h2>
-      <div class="tag">Votre avis compte</div>
-    </div>
-  </div>
-  <div class="review-form-card">
-    <div class="form-field"><label for="reviewName">Votre nom</label><input type="text" id="reviewName" placeholder="Votre nom"></div>
-    <div class="form-field"><label for="reviewComment">Votre commentaire</label><textarea id="reviewComment" rows="3" placeholder="Partagez votre expérience avec JC Multimedia…"></textarea></div>
-    <button class="btn btn-primary" onclick="submitHomeReview()">Envoyer mon commentaire</button>
-    <p id="reviewFormMsg" class="card-sub" style="display:none;"></p>
-  </div>
-  <div id="homeReviewsList" style="margin-top:22px;"></div>
-</section>
-
-<footer id="contact">
+<footer id="pied">
   <div class="footer-in">
     <div>
       <img class="footer-logo" id="footerLogoImg" src="" alt="JC Multimedia — Creative Digital Studio">
@@ -214,14 +335,15 @@
     <div>
       <h4>Navigation</h4>
       <nav>
-        <a href="/boutique">Boutique</a>
-        <a href="/services">Services</a>
-    <a href="/promotions">Promotions</a>
+        <a href="/#accueil">Accueil</a>
         <a href="/#apropos">À propos</a>
-        <a href="/faq">FAQ</a>
-        <a href="/portfolio">Portfolio</a>
-        <a href="/suivi">Suivre ma commande</a>
+        <a href="/#services">Services</a>
+        <a href="/#realisations">Réalisations</a>
+        <a href="/boutique">Boutique</a>
         <a href="/#contact">Contact</a>
+        <a href="/promotions">Promotions</a>
+        <a href="/faq">FAQ</a>
+        <a href="/suivi">Suivre ma commande</a>
       </nav>
     </div>
     <div>
@@ -264,5 +386,6 @@
 
 <script src="/app.js?v=1794486337"></script>
 <script src="/logo-assets.js"></script>
+<script src="/vitrine.js"></script>
 </body>
 </html>
