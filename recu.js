@@ -44,7 +44,8 @@ function recuBlankState(base){
     number: null,
     orderId: null,
     orderCode: null,
-    issuedOn: new Date().toISOString().slice(0,10),
+    // Date du jour en Haïti (l'heure UTC donnait le lendemain après 19 h)
+    issuedOn: new Intl.DateTimeFormat('en-CA', { timeZone:'America/Port-au-Prince' }).format(new Date()),
     clientName: '', clientCompany: '', clientPhone: '', clientAddress: '',
     currency: 'HTG',
     items: [{ name:'', description:'', qty:1, price:0 }],

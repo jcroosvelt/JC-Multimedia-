@@ -54,8 +54,7 @@ if(SUPABASE_CONFIGURED && !SUPABASE_ENABLED){
    ========================================================= */
 const DEFAULT_SETTINGS = {
   whatsapp: "50937320330", // numéro WhatsApp qui reçoit les commandes
-  adminPassword: "jcadmin2026", // ⚠️ utilisé UNIQUEMENT si Supabase n'est pas configuré (mode local) — sinon voir Supabase Auth
-  exchangeRate: 132, // gourdes (HTG) pour 1 USD — à vérifier/mettre à jour régulièrement depuis l'espace admin
+  exchangeRate: 140, // gourdes (HTG) pour 1 USD — à vérifier/mettre à jour régulièrement depuis l'espace admin
   slideshowAutoplay: true,
   slideshowDurationMs: 5000,
   slideshowArrows: true,
@@ -118,8 +117,8 @@ const DEFAULT_SITE_CONTENT = {
   about_text: "Basé à Port-au-Prince, JC Multimedia offre des services de branding, graphic design, web design, personnalisation, etc.",
   address_1: "123, Rue Lambert, Juvénat, Pétion-Ville",
   address_2: "10, Brochette 99, Carrefour",
-  nif: "0000-000-000-0",
-  email: "infos@jcmultimedia.com",
+  nif: "",
+  email: "jcmultimedia509@gmail.com",
   phone_display: "+509 37 32 0330",
   social_facebook: "https://www.facebook.com/share/1FA67rVSu3/",
   social_instagram: "https://www.instagram.com/jcmultimediaht?igsi=MXJiNzlyMmp0aXBkaQ==",
@@ -184,7 +183,7 @@ function renderPortfolio(){
   if(!grid) return;
   const categories = ['Tous', ...new Set(PORTFOLIO_ITEMS.map(p => p.category).filter(Boolean))];
   if(filtersEl){
-    filtersEl.innerHTML = categories.length > 1 ? categories.map(cat => `<button class="filter-chip ${cat===PORTFOLIO_ACTIVE_CATEGORY?'active':''}" onclick="setPortfolioCategory('${cat.replace(/'/g,"\\'")}')">${cat}</button>`).join('') : '';
+    filtersEl.innerHTML = categories.length > 1 ? categories.map(cat => `<button class="filter-chip ${cat===PORTFOLIO_ACTIVE_CATEGORY?'active':''}" data-cat="${escapeHtml(cat)}" onclick="setPortfolioCategory(this.dataset.cat)">${escapeHtml(cat)}</button>`).join('') : '';
   }
   const filtered = PORTFOLIO_ACTIVE_CATEGORY === 'Tous' ? PORTFOLIO_ITEMS : PORTFOLIO_ITEMS.filter(p => p.category === PORTFOLIO_ACTIVE_CATEGORY);
   grid.innerHTML = filtered.length
@@ -204,7 +203,7 @@ function portfolioCardHTML(p){
     <div class="card">
       <div class="thumb" style="cursor:pointer;" onclick="showPortfolioDetail(${p.id})" role="button" tabindex="0" aria-label="Voir ${title}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPortfolioDetail(${p.id})}">
         ${p.category ? `<span class="promo-flag" style="background:var(--navy);">${category}</span>` : ''}
-        ${thumb ? `<img src="${thumb}" alt="${title}" loading="lazy">` : `<div class="no-image">Pas de photo</div>`}
+        ${thumb ? `<img src="${escapeHtml(thumb)}" alt="${title}" loading="lazy">` : `<div class="no-image">Pas de photo</div>`}
       </div>
       <div class="body">
         <h3>${title}</h3>
@@ -220,13 +219,13 @@ function showPortfolioDetail(id){
   const title = escapeHtml(p.title);
   openStep(`
     <div class="quickview">
-      ${imgs.length ? `<div class="thumb qv-thumb"><img id="galleryMainImg" src="${imgs[0]}" alt="${title}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;border-radius:12px;"></div>` : ''}
-      ${imgs.length > 1 ? `<div class="gallery-thumbs">${imgs.map((u,i)=>`<button class="gallery-thumb-btn ${i===0?'active':''}" onclick='setGalleryImage(${JSON.stringify(imgs)}, ${i}, this)'><img src="${u}" alt=""></button>`).join('')}</div>` : ''}
+      ${imgs.length ? `<div class="thumb qv-thumb"><img id="galleryMainImg" src="${escapeHtml(imgs[0])}" alt="${title}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;border-radius:12px;"></div>` : ''}
+      ${imgs.length > 1 ? `<div class="gallery-thumbs">${imgs.map((u,i)=>`<button class="gallery-thumb-btn ${i===0?'active':''}" data-full="${escapeHtml(u)}" onclick="setGalleryImage(this)" aria-label="Photo ${i+1}"><img src="${escapeHtml(u)}" alt=""></button>`).join('')}</div>` : ''}
       <h3 style="margin-right:0;">${title}</h3>
       ${p.category ? `<p class="item-code-tag" style="display:inline-block;">${escapeHtml(p.category)}</p>` : ''}
       ${p.client_name ? `<p class="card-sub">Client : ${escapeHtml(p.client_name)}</p>` : ''}
       ${p.description ? `<p class="card-sub" style="font-size:.92rem;">${escapeHtml(p.description).replace(/\n/g,'<br>')}</p>` : ''}
-      ${p.project_url ? `<a class="btn btn-ghost" href="${escapeHtml(p.project_url)}" target="_blank" rel="noopener">Voir le projet</a>` : ''}
+      ${p.project_url ? `<a class="btn btn-ghost" href="${escapeHtml(safeHref(p.project_url))}" target="_blank" rel="noopener">Voir le projet</a>` : ''}
     </div>
   `, title);
 }
@@ -406,12 +405,12 @@ function renderSlideshow(){
     const img = (isMobile && s.mobile_image_url) ? s.mobile_image_url : s.image_url;
     const hasCaption = s.title || s.subtitle || (s.button_text && s.button_url);
     return `<div class="slide">
-      <img src="${img}" alt="${escapeHtml(s.alt_text)}" loading="${i===0?'eager':'lazy'}">
+      <img src="${escapeHtml(img)}" alt="${escapeHtml(s.alt_text)}" loading="${i===0?'eager':'lazy'}">
       ${hasCaption ? `
         <div class="slide-caption">
           ${s.title ? `<h2>${escapeHtml(s.title)}</h2>` : ''}
           ${s.subtitle ? `<p>${escapeHtml(s.subtitle)}</p>` : ''}
-          ${(s.button_text && s.button_url) ? `<a class="btn btn-primary" href="${escapeHtml(s.button_url)}">${escapeHtml(s.button_text)}</a>` : ''}
+          ${(s.button_text && s.button_url) ? `<a class="btn btn-primary" href="${escapeHtml(safeHref(s.button_url))}">${escapeHtml(s.button_text)}</a>` : ''}
         </div>` : ''}
     </div>`;
   }).join('');
@@ -423,7 +422,7 @@ function renderSlideshow(){
   dots.style.display = (multi && SETTINGS.slideshowDots) ? 'flex' : 'none';
 
   section.style.display = 'block';
-  slideIndex = 0;
+  slideIndex = Math.min(slideIndex, SLIDES.length - 1);
   updateSlidePosition(false);
   startSlideshowAutoplay();
 
@@ -440,7 +439,15 @@ function renderSlideshow(){
       touchStartX = null;
       startSlideshowAutoplay();
     });
-    window.addEventListener('resize', () => { if(SLIDES.length) renderSlideshow(); });
+    // Sur téléphone, la barre d'adresse qui se cache déclenche « resize » :
+    // on ne redessine que si on change vraiment de format (mobile ↔ ordinateur).
+    let wasMobile = isMobile;
+    window.addEventListener('resize', () => {
+      const m = window.innerWidth < 640;
+      if(m === wasMobile || !SLIDES.length) return;
+      wasMobile = m;
+      renderSlideshow();
+    });
   }
 }
 function updateSlidePosition(animate=true){
@@ -470,6 +477,7 @@ function slideshowGoTo(i){
 function startSlideshowAutoplay(){
   clearInterval(slideTimer);
   if(SLIDES.length < 2 || SETTINGS.slideshowAutoplay === false) return;
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   slideTimer = setInterval(()=> slideshowGo(1), SETTINGS.slideshowDurationMs || 5000);
 }
 function pauseSlideshowAutoplay(){ clearInterval(slideTimer); }
@@ -477,25 +485,27 @@ function restartSlideshowAutoplay(){ pauseSlideshowAutoplay(); startSlideshowAut
 
 function applySiteContent(){
   const c = SITE_CONTENT;
-  const set = (id, html) => { const el = document.getElementById(id); if(el) el.innerHTML = html; };
-  const setAttr = (id, attr, val) => { const el = document.getElementById(id); if(el && val) el.setAttribute(attr, val); };
+  const set = (id, html) => { const el = document.getElementById(id); if(el && html != null) el.innerHTML = html; };
 
-  set('heroTitleText', c.hero_title);
-  set('heroSubtitleText', c.hero_subtitle);
-  set('aboutText', c.about_text);
-  set('footerTaglineText', c.footer_tagline);
-  set('footerContactBlock', `
-    ${c.address_1}<br>
-    ${c.address_2}<br><br>
-    NIF : ${c.nif}<br>
-    ${c.email}<br>
-    ${c.phone_display}
-  `);
+  set('heroTitleText', escapeHtml(c.hero_title));
+  set('heroSubtitleText', escapeHtml(c.hero_subtitle));
+  set('aboutText', escapeHtml(c.about_text));
+  set('footerTaglineText', escapeHtml(c.footer_tagline));
+  const nif = String(c.nif || '').trim();
+  const contact = [
+    c.address_1 ? escapeHtml(c.address_1) : '',
+    c.address_2 ? escapeHtml(c.address_2) : '',
+    '',
+    /[1-9]/.test(nif) ? 'NIF : ' + escapeHtml(nif) : null,
+    c.email ? `<a href="mailto:${escapeHtml(c.email)}">${escapeHtml(c.email)}</a>` : null,
+    c.phone_display ? escapeHtml(c.phone_display) : null
+  ].filter(x => x !== null).join('<br>');
+  set('footerContactBlock', contact);
 
-  document.querySelectorAll('[data-social="facebook"]').forEach(el => el.href = c.social_facebook);
-  document.querySelectorAll('[data-social="instagram"]').forEach(el => el.href = c.social_instagram);
-  document.querySelectorAll('[data-social="tiktok"]').forEach(el => el.href = c.social_tiktok);
-  document.querySelectorAll('[data-social="whatsapp"]').forEach(el => el.href = 'https://wa.me/' + c.social_whatsapp_number);
+  document.querySelectorAll('[data-social="facebook"]').forEach(el => el.href = safeHref(c.social_facebook));
+  document.querySelectorAll('[data-social="instagram"]').forEach(el => el.href = safeHref(c.social_instagram));
+  document.querySelectorAll('[data-social="tiktok"]').forEach(el => el.href = safeHref(c.social_tiktok));
+  document.querySelectorAll('[data-social="whatsapp"]').forEach(el => el.href = 'https://wa.me/' + String(c.social_whatsapp_number || SETTINGS.whatsapp).replace(/\D/g,''));
   document.querySelectorAll('[data-social="google"]').forEach(el => el.href = 'https://www.google.com/search?q=' + encodeURIComponent('JC Multimedia Port-au-Prince'));
 }
 
@@ -609,6 +619,12 @@ function shuffleArray(arr){
 }
 function escapeHtml(s){
   return (s == null ? '' : String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+/* Liens saisis dans l'admin : http(s), mailto:, tel: ou adresse du site.
+   Tout le reste (javascript:, data:…) devient « # ». */
+function safeHref(u){
+  const v = String(u == null ? '' : u).trim();
+  return /^(https?:\/\/|mailto:|tel:|\/(?!\/)|#)/i.test(v) ? v : '#';
 }
 function renderSimpleContentInto(elId, rawText){
   const el = document.getElementById(elId);
@@ -736,10 +752,9 @@ async function refreshCatalog(){
   await refreshPromos();
   rebuildIndex();
   renderGrid();
-  if(document.body.dataset.page === 'article') initArticlePage();
+  updateBadge();
+  if(document.body.dataset.page === 'article') initArticlePage(true, !!remote);
 }
-// Indicateur de diagnostic TEMPORAIRE, visible directement sur la page
-// (sans outils techniques) — sera retiré dès que le problème des codes
 async function refreshPromos(){
   // Remet à zéro toute remise précédemment appliquée (au cas où un
   // article ne serait plus concerné par aucun code promo actif).
@@ -858,7 +873,7 @@ function cardHTML(item){
       <a class="thumb" href="${itemUrlPath(item)}" aria-label="Voir la page de ${name}">
         ${item.specialPercent != null ? `<span class="promo-flag">Spécial -${item.specialPercent}%</span>` : (item.promo ? '<span class="promo-flag">Promo</span>' : '')}
         ${outOfStock ? '<span class="stock-flag">Rupture de stock</span>' : ''}
-        ${(item.imageUrls && item.imageUrls[0]) ? `<img src="${item.imageUrls[0]}" alt="${name}" loading="lazy">` : `<div class="no-image">Pas de photo</div>`}
+        ${(item.imageUrls && item.imageUrls[0]) ? `<img src="${escapeHtml(item.imageUrls[0])}" alt="${name}" loading="lazy">` : `<div class="no-image">Pas de photo</div>`}
       </a>
       <div class="body">
         <h3><a href="${itemUrlPath(item)}" class="card-title-link">${name}</a></h3>
@@ -1030,8 +1045,11 @@ function addToCart(id){
   showToast(item.name + " ajouté au panier");
 }
 function updateBadge(){
-  const count = Object.values(cart).reduce((a,b)=>a+b,0) + customCart.reduce((s,l)=>s+l.qty,0);
+  // Même liste que le panier affiché : un article retiré du catalogue ne compte plus.
+  const known = Object.keys(ALL_ITEMS).length > 0;
+  const count = Object.entries(cart).reduce((a,[id,q]) => a + ((!known || ALL_ITEMS[id]) ? q : 0), 0) + customCart.reduce((s,l)=>s+l.qty,0);
   const badge = document.getElementById('cartBadge');
+  if(!badge) return;
   if(count > 0){ badge.style.display='flex'; badge.textContent = count; }
   else { badge.style.display='none'; }
   syncCartMarks();
@@ -1090,7 +1108,11 @@ function showToast(msg){
 function renderItemDetail(id){
   const item = ALL_ITEMS[id];
   if(!item) return;
-  logPageView('article', id);
+  // La fiche est dessinée deux fois (copie locale puis données à jour) : une seule
+  // visite comptée, et l'avis ou les dimensions déjà tapés sont conservés.
+  if(renderItemDetail.logged !== id){ renderItemDetail.logged = id; logPageView('article', id); }
+  const typed = {};
+  document.querySelectorAll('#itemDetailContent input[id], #itemDetailContent textarea[id]').forEach(el => { if(el.value) typed[el.id] = el.value; });
   const name = escapeHtml(item.name);
   const subText = escapeHtml(item.utility || item.description || "");
   const outOfStock = item.inStock === false;
@@ -1107,11 +1129,11 @@ function renderItemDetail(id){
     <div class="item-detail-thumb">
       ${item.specialPercent != null ? `<span class="promo-flag">Spécial -${item.specialPercent}%</span>` : (item.promo ? '<span class="promo-flag">Promo</span>' : '')}
       ${outOfStock ? '<span class="stock-flag">Rupture de stock</span>' : ''}
-      <img id="galleryMainImg" src="${images[0]}" alt="${name}">
+      <img id="galleryMainImg" src="${escapeHtml(images[0])}" alt="${name}">
     </div>
     ${images.length > 1 ? `
       <div class="gallery-thumbs">
-        ${images.map((url,i) => `<button class="gallery-thumb-btn ${i===0?'active':''}" data-idx="${i}" onclick='setGalleryImage(${JSON.stringify(images)}, ${i}, this)'><img src="${url}" alt=""></button>`).join('')}
+        ${images.map((url,i) => `<button class="gallery-thumb-btn ${i===0?'active':''}" data-idx="${i}" data-full="${escapeHtml(url)}" onclick="setGalleryImage(this)" aria-label="Photo ${i+1}"><img src="${escapeHtml(url)}" alt=""></button>`).join('')}
       </div>` : ''}
   ` : `
     <div class="item-detail-thumb">
@@ -1179,9 +1201,9 @@ function renderItemDetail(id){
     </div>
     <div class="form-field"><label>Dimensions (en pouces)</label>
       <div class="dim-inputs">
-        <input type="number" min="0.1" step="0.1" id="dimWidth-${id}" placeholder="Largeur" inputmode="decimal" oninput="updateDimensionPrice('${id}')">
+        <input type="number" min="0.1" step="0.1" id="dimWidth-${id}" placeholder="Largeur" aria-label="Largeur en pouces" inputmode="decimal" oninput="updateDimensionPrice('${id}')">
         <span>×</span>
-        <input type="number" min="0.1" step="0.1" id="dimHeight-${id}" placeholder="Longueur" inputmode="decimal" oninput="updateDimensionPrice('${id}')">
+        <input type="number" min="0.1" step="0.1" id="dimHeight-${id}" placeholder="Longueur" aria-label="Longueur en pouces" inputmode="decimal" oninput="updateDimensionPrice('${id}')">
         <span>pouces</span>
       </div>
     </div>
@@ -1218,6 +1240,9 @@ function renderItemDetail(id){
       <p id="itemReviewMsg-${id}" class="card-sub" style="display:none;"></p>
     </div>
   `;
+  Object.keys(typed).forEach(k => { const el = document.getElementById(k); if(el) el.value = typed[k]; });
+  if(selectedRatings[id]) selectStarRating(id, selectedRatings[id]);
+  if(item.isDimensionBased) updateDimensionPrice(id);
   syncCartMarks();
   initItemReviews(id, seoDesc);
 }
@@ -1226,7 +1251,7 @@ function injectItemStructuredData(item, description, ratingSummary){
   if(existing) existing.remove();
 
   const isService = isEstimate(item);
-  const price = isService ? item.startingPrice : item.price;
+  const price = unitPrice(item); // prix réellement payé, promotion comprise
   const url = window.location.origin + itemUrlPath(item);
   const data = {
     "@context": "https://schema.org",
@@ -1248,7 +1273,7 @@ function injectItemStructuredData(item, description, ratingSummary){
   }
   if(!isService){
     data.brand = { "@type": "Brand", "name": "JC Multimedia" };
-    if(!item.isDimensionBased){
+    if(!item.isDimensionBased && price > 0){
       data.offers = {
         "@type": "Offer",
         "priceCurrency": "HTG",
@@ -1270,7 +1295,7 @@ function injectItemStructuredData(item, description, ratingSummary){
       },
       "url": url
     };
-  } else if(price != null){
+  } else if(price > 0){
     data.offers = { "@type": "Offer", "priceCurrency": "HTG", "price": price, "url": url };
   }
 
@@ -1364,23 +1389,28 @@ function renderTrackResult(o){
     </div>
   `;
 }
-function setGalleryImage(images, idx, btnEl){
+function setGalleryImage(btnEl){
   const main = document.getElementById('galleryMainImg');
-  if(main) main.src = images[idx];
+  if(main && btnEl) main.src = btnEl.dataset.full;
   document.querySelectorAll('.gallery-thumb-btn').forEach(b => b.classList.remove('active'));
   if(btnEl) btnEl.classList.add('active');
 }
 /* Sur la page article.html : lit l'identifiant dans l'URL (/article/ID) et
    affiche la bonne fiche dès que le catalogue est disponible. */
-function initArticlePage(){
+function initArticlePage(loaded, online){
   const match = window.location.pathname.match(/^\/(boutique|services)\/([^\/]+)$/);
-  const slug = match ? decodeURIComponent(match[2]) : null;
+  let slug = null;
+  try{ slug = match ? decodeURIComponent(match[2]) : null; }catch(e){ /* adresse mal formée */ }
   const content = document.getElementById('itemDetailContent');
   if(!slug){ content.innerHTML = '<p class="card-sub">Article introuvable.</p>'; return; }
   const found = Object.values(ALL_ITEMS).find(i => i.slug === slug);
   if(found){ renderItemDetail(found.id); return; }
-  if(Object.keys(ALL_ITEMS).length > 0){
-    content.innerHTML = '<p class="card-sub">Article introuvable.</p>';
+  // « Introuvable » seulement une fois le vrai catalogue reçu : la copie gardée
+  // sur le téléphone peut ne pas encore connaître un nouvel article.
+  if(loaded || !SUPABASE_ENABLED){
+    content.innerHTML = online
+      ? '<h1>Article introuvable</h1><p class="card-sub">Cet article n\'existe pas ou n\'est plus disponible.</p><a class="btn btn-primary" href="/boutique">Voir la boutique</a>'
+      : '<h1>Connexion impossible</h1><p class="card-sub">Impossible de charger cet article. Vérifiez votre connexion.</p><button class="btn btn-primary" onclick="location.reload()">Réessayer</button>';
     return;
   }
   content.innerHTML = '<p class="card-sub">Chargement…</p>';
@@ -1568,7 +1598,7 @@ function showStepCustomerInfo(){
     <h3>Vos coordonnées</h3>
     <div class="form-field">
       <label for="cfName">Nom complet *</label>
-      <input type="text" id="cfName" value="${escapeHtml(orderFlow.customerName)}" placeholder="Ex : Jean Baptiste" autocomplete="name">
+      <input type="text" id="cfName" value="${escapeHtml(orderFlow.customerName)}" placeholder="Ex : Jean Baptiste" maxlength="120" autocomplete="name">
     </div>
     <div class="form-field">
       <label for="cfPhone">Téléphone *</label>
@@ -1576,7 +1606,7 @@ function showStepCustomerInfo(){
     </div>
     <div class="form-field">
       <label for="cfAddress">Adresse (si livraison)</label>
-      <input type="text" id="cfAddress" value="${escapeHtml(orderFlow.customerAddress)}" placeholder="Quartier, rue, repère…" autocomplete="street-address">
+      <input type="text" id="cfAddress" value="${escapeHtml(orderFlow.customerAddress)}" placeholder="Quartier, rue, repère…" maxlength="300" autocomplete="street-address">
     </div>
     <p id="cfError" class="form-error" style="display:none;">Merci de renseigner votre nom et votre téléphone.</p>
     <div class="modal-actions">
@@ -1588,8 +1618,10 @@ function collectCustomerInfo(){
   const name = document.getElementById('cfName').value.trim();
   const phone = document.getElementById('cfPhone').value.trim();
   const address = document.getElementById('cfAddress').value.trim();
-  if(!name || !phone){
-    document.getElementById('cfError').style.display = 'block';
+  const cfErr = document.getElementById('cfError');
+  if(!name || !phone || phone.replace(/\D/g,'').length < 8 || phone.length > 30){
+    cfErr.textContent = (!name || !phone) ? "Merci de renseigner votre nom et votre téléphone." : "Numéro de téléphone incomplet (8 chiffres minimum).";
+    cfErr.style.display = 'block';
     return;
   }
   orderFlow.customerName = name;
@@ -1614,15 +1646,17 @@ function shouldShowFilesStep(){
    éventuelle) → livraison → paiement réel. */
 function isPureProductOrder(){
   const items = cartEntries();
-  return items.length > 0 && items.every(i => !isEstimate(i));
+  return items.length > 0 && items.every(i => !isServiceLine(i));
 }
 /* Une commande avec au moins un service (seul ou mélangé à des
    produits) : infos → fichiers modèles/photos/description → livraison
    → paiement réel MonCash/NatCash → récapitulatif WhatsApp après
    paiement confirmé. */
 function hasServiceInOrder(){
-  return cartEntries().some(i => isEstimate(i));
+  return cartEntries().some(isServiceLine);
 }
+/* Service au prix de départ OU service au pied carré (ligne sur mesure). */
+function isServiceLine(i){ return isEstimate(i) || i.kind === 'services'; }
 function goPastCustomize(){
   if(shouldShowFilesStep()){ showStepFiles(); }
   else { showStepDelivery(); }
@@ -1636,7 +1670,7 @@ const MAX_SERVICE_PHOTOS = 20;
 function renderServicePhotoSlots(){
   return Array.from({length: orderFlow.servicePhotoSlots || 2}, (_, slot) => `
     <div class="admin-image-slot">
-      <div class="admin-image-preview" id="sphoto-preview-${slot}">${orderFlow.uploadFiles[slot] ? `<span>${orderFlow.uploadFiles[slot].name.slice(0,14)}</span>` : '<span>Aucun fichier</span>'}</div>
+      <div class="admin-image-preview" id="sphoto-preview-${slot}">${orderFlow.uploadFiles[slot] ? `<span>${escapeHtml(orderFlow.uploadFiles[slot].name.slice(0,14))}</span>` : '<span>Aucun fichier</span>'}</div>
       <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf" id="sphoto-${slot}" onchange="handleServicePhotoChange(${slot})">
     </div>
   `).join('');
@@ -1649,28 +1683,36 @@ function addServicePhotoSlot(){
 function handleServicePhotoChange(slot){
   const input = document.getElementById('sphoto-'+slot);
   const file = input.files[0];
-  const errorEl = document.getElementById('serviceUploadError');
-  if(errorEl) errorEl.style.display = 'none';
   if(!file) return;
+  if(!ALLOWED_UPLOAD_TYPES.includes(file.type)){
+    showToast("Format non accepté : image (JPG, PNG, WEBP, GIF) ou PDF");
+    input.value = '';
+    return;
+  }
   if(file.size > MAX_UPLOAD_SIZE){
     showToast("Fichier trop volumineux (5 Mo maximum)");
     input.value = '';
     return;
   }
   orderFlow.uploadFiles[slot] = file;
-  document.getElementById('sphoto-preview-'+slot).innerHTML = `<span>${file.name.length>16 ? file.name.slice(0,14)+'…' : file.name}</span>`;
+  document.getElementById('sphoto-preview-'+slot).innerHTML = `<span>${escapeHtml(file.name.length>16 ? file.name.slice(0,14)+'…' : file.name)}</span>`;
 }
 function handleModelFileChange(slot){
   const input = document.getElementById('cmodel-'+slot);
   const file = input.files[0];
   if(!file) return;
+  if(!ALLOWED_UPLOAD_TYPES.includes(file.type)){
+    showToast("Format non accepté : image (JPG, PNG, WEBP, GIF) ou PDF");
+    input.value = '';
+    return;
+  }
   if(file.size > MAX_UPLOAD_SIZE){
     showToast("Fichier trop volumineux (5 Mo maximum)");
     input.value = '';
     return;
   }
   orderFlow.modelFiles[slot] = file;
-  document.getElementById('cmodel-preview-'+slot).innerHTML = `<span>${file.name.length>16 ? file.name.slice(0,14)+'…' : file.name}</span>`;
+  document.getElementById('cmodel-preview-'+slot).innerHTML = `<span>${escapeHtml(file.name.length>16 ? file.name.slice(0,14)+'…' : file.name)}</span>`;
 }
 function showStepServiceUploads(){
   openStep(`
@@ -1680,7 +1722,7 @@ function showStepServiceUploads(){
       <div class="admin-image-row">
         ${[0,1].map(slot => `
           <div class="admin-image-slot">
-            <div class="admin-image-preview" id="cmodel-preview-${slot}">${orderFlow.modelFiles[slot] ? `<span>${orderFlow.modelFiles[slot].name.slice(0,14)}</span>` : '<span>Aucun fichier</span>'}</div>
+            <div class="admin-image-preview" id="cmodel-preview-${slot}">${orderFlow.modelFiles[slot] ? `<span>${escapeHtml(orderFlow.modelFiles[slot].name.slice(0,14))}</span>` : '<span>Aucun fichier</span>'}</div>
             <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf" id="cmodel-${slot}" onchange="handleModelFileChange(${slot})">
           </div>
         `).join('')}
@@ -1693,7 +1735,7 @@ function showStepServiceUploads(){
     </div>
     <div class="form-field">
       <label>Décrivez votre projet</label>
-      <textarea id="serviceDescription" rows="4" placeholder="Expliquez ce que vous souhaitez (couleur, taille, texte, style, délai…)">${escapeHtml(orderFlow.details || '')}</textarea>
+      <textarea id="serviceDescription" rows="4" maxlength="3000" placeholder="Expliquez ce que vous souhaitez (couleur, taille, texte, style, délai…)">${escapeHtml(orderFlow.details || '')}</textarea>
     </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="showStepCustomerInfo()">Retour</button>
@@ -1722,20 +1764,20 @@ function showStepCustomizeAsk(){
    ========================================================= */
 const LAST_PAYMENT_REF_KEY = "jc_multimedia_last_payment_ref";
 function buildWhatsappRecapMessage(summary){
-  const SEP = "─────────────────────%0A";
-  let msg = `✅ *PAIEMENT CONFIRMÉ — JC MULTIMEDIA*%0A${SEP}`;
-  msg += `*Réf. commande :* ${summary.orderCode}%0A%0A`;
-  msg += `*CLIENT*%0ANom : ${summary.customerName}%0A`;
-  if(summary.customerPhone) msg += `Téléphone : ${summary.customerPhone}%0A`;
-  if(summary.customerAddress) msg += `Adresse : ${summary.customerAddress}%0A`;
-  msg += `%0A${SEP}*ARTICLES*%0A`;
+  const SEP = "─────────────────────\n";
+  let msg = `✅ *PAIEMENT CONFIRMÉ — JC MULTIMEDIA*\n${SEP}`;
+  msg += `*Réf. commande :* ${summary.orderCode}\n\n`;
+  msg += `*CLIENT*\nNom : ${summary.customerName}\n`;
+  if(summary.customerPhone) msg += `Téléphone : ${summary.customerPhone}\n`;
+  if(summary.customerAddress) msg += `Adresse : ${summary.customerAddress}\n`;
+  msg += `\n${SEP}*ARTICLES*\n`;
   (summary.items||[]).forEach(i => {
-    msg += `▪ ${i.name}${i.code ? ` (${i.code})` : ''} × ${i.qty}%0A`;
+    msg += `▪ ${i.name}${i.code ? ` (${i.code})` : ''} × ${i.qty}\n`;
   });
-  msg += `%0A${SEP}*Total payé : ${formatHTG(summary.total)}* (≈ ${formatUSD(summary.total)})`;
-  if(summary.delivery) msg += `%0ALivraison : ${summary.delivery}`;
-  msg += `%0A%0A${SEP}Merci pour votre confiance ! Ceci est une confirmation — aucune action supplémentaire n'est requise de votre part.`;
-  return msg;
+  msg += `\n${SEP}*Total payé : ${formatHTG(summary.total)}* (≈ ${formatUSD(summary.total)})`;
+  if(summary.delivery) msg += `\nLivraison : ${summary.delivery}`;
+  msg += `\n\n${SEP}Merci pour votre confiance ! Ceci est une confirmation — aucune action supplémentaire n'est requise de votre part.`;
+  return encodeURIComponent(msg);
 }
 
 async function initPaymentReturnPage(){
@@ -1753,8 +1795,14 @@ async function initPaymentReturnPage(){
   statusEl.innerHTML = `<p class="card-sub">Vérification de votre paiement…</p>`;
 
   try{
-    const resp = await fetch(`https://tkwrklboqspkzxtlvnzh.supabase.co/functions/v1/verify-payment?reference=${encodeURIComponent(reference)}`);
-    const data = await resp.json();
+    // MonCash / Natcash mettent parfois quelques secondes à confirmer : 3 essais.
+    let data = {};
+    for(let i = 0; i < 3; i++){
+      if(i) await new Promise(r => setTimeout(r, 3000));
+      const resp = await fetch(`https://tkwrklboqspkzxtlvnzh.supabase.co/functions/v1/verify-payment?reference=${encodeURIComponent(reference)}`);
+      data = await resp.json();
+      if(data.status && data.trans_status === 'ok') break;
+    }
 
     if(data.status && data.trans_status === 'ok'){
       statusEl.innerHTML = `
@@ -1783,8 +1831,7 @@ function sendWhatsappRecap(){
   const summary = safeGet(PAYMENT_SUMMARY_KEY);
   if(!summary) return;
   const msg = buildWhatsappRecapMessage(summary);
-  window.open(`https://wa.me/${SETTINGS.whatsapp}?text=${msg}`, "_blank");
-  safeSet(PAYMENT_SUMMARY_KEY, null);
+  window.open(`https://wa.me/${String(SETTINGS.whatsapp).replace(/\D/g,'')}?text=${msg}`, "_blank");
 }
 
 async function retryPayment(method){
@@ -1928,7 +1975,7 @@ function showStepCustomizeList(){
     `).join('')}
     <div class="form-field" style="margin-top:14px;">
       <label for="customizeNotes">Précisez ce que vous souhaitez (couleur, taille, texte à graver, style, délai souhaité…)</label>
-      <textarea id="customizeNotes" rows="4" style="width:100%; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface2); color:var(--text); font-family:inherit; font-size:.9rem;" placeholder="Ex : logo en bleu marine, taille M, à livrer avant vendredi…">${orderFlow.customizationNotes || ''}</textarea>
+      <textarea id="customizeNotes" rows="4" maxlength="2000" style="width:100%; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface2); color:var(--text); font-family:inherit; font-size:.9rem;" placeholder="Ex : logo en bleu marine, taille M, à livrer avant vendredi…">${escapeHtml(orderFlow.customizationNotes || '')}</textarea>
     </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="showStepCustomizeAsk()">Retour</button>
@@ -1958,14 +2005,14 @@ function showStepFiles(){
     <h3>Détails de votre commande</h3>
     <div class="form-field">
       <label for="cfDetails">${helperText}</label>
-      <textarea id="cfDetails" rows="4" placeholder="Expliquez ce que vous souhaitez…" style="width:100%; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface2); color:var(--text); font-family:inherit; font-size:.92rem;">${escapeHtml(orderFlow.details || '')}</textarea>
+      <textarea id="cfDetails" rows="4" maxlength="2500" placeholder="Expliquez ce que vous souhaitez…" style="width:100%; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface2); color:var(--text); font-family:inherit; font-size:.92rem;">${escapeHtml(orderFlow.details || '')}</textarea>
     </div>
     <div class="form-field">
       <label>Joindre des fichiers (logo, photo, design…) — jusqu'à ${MAX_UPLOAD_FILES}, 5 Mo max chacun (images ou PDF), facultatif</label>
       <div class="admin-image-row">
         ${Array.from({length: MAX_UPLOAD_FILES}, (_, slot) => `
           <div class="admin-image-slot">
-            <div class="admin-image-preview" id="cfile-preview-${slot}">${orderFlow.uploadFiles[slot] ? `<span>${orderFlow.uploadFiles[slot].name.slice(0,14)}</span>` : '<span>Aucun fichier</span>'}</div>
+            <div class="admin-image-preview" id="cfile-preview-${slot}">${orderFlow.uploadFiles[slot] ? `<span>${escapeHtml(orderFlow.uploadFiles[slot].name.slice(0,14))}</span>` : '<span>Aucun fichier</span>'}</div>
             <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf" id="cfile-${slot}" onchange="handleCustomizeFileChange(${slot})">
           </div>
         `).join('')}
@@ -2005,7 +2052,7 @@ function handleCustomizeFileChange(slot){
     return;
   }
   orderFlow.uploadFiles[slot] = file;
-  document.getElementById('cfile-preview-'+slot).innerHTML = `<span>${file.name.length>16 ? file.name.slice(0,14)+'…' : file.name}</span>`;
+  document.getElementById('cfile-preview-'+slot).innerHTML = `<span>${escapeHtml(file.name.length>16 ? file.name.slice(0,14)+'…' : file.name)}</span>`;
 }
 /* Logos des moyens de paiement (fichiers SVG dans /paiement). */
 const PAY_METHODS = [
@@ -2025,7 +2072,7 @@ function showStepPayment(){
     <p class="card-sub" style="margin-top:10px;">Vous serez redirigé vers une page sécurisée pour finaliser le paiement.${orderFlow.payment==='Carte bancaire' ? ' Par carte (Visa / Mastercard), le montant est converti et débité en dollars US (USD).' : ''}</p>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="showStepDelivery()">Retour</button>
-      <button class="btn btn-primary" id="paymentNextBtn" onclick="orderFlow.payment ? handleRealPayment() : null">Payer</button>
+      <button class="btn btn-primary" id="paymentNextBtn" onclick="orderFlow.payment ? handleRealPayment() : showToast('Choisissez un moyen de paiement')">Payer</button>
     </div>
   `, "Mode de paiement");
 }
@@ -2041,7 +2088,7 @@ function showStepDelivery(){
     ${options.map(o => `<button class="opt-btn ${orderFlow.delivery===o?'selected':''}" onclick="selectDelivery('${o}')">${o}</button>`).join('')}
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="${backAction}">Retour</button>
-      <button class="btn btn-primary" id="sendOrderBtn" onclick="orderFlow.delivery ? showStepPayment() : null">Suivant</button>
+      <button class="btn btn-primary" id="sendOrderBtn" onclick="orderFlow.delivery ? showStepPayment() : showToast('Choisissez livraison ou retrait')">Suivant</button>
     </div>
   `, "Livraison ou retrait");
 }
@@ -2049,15 +2096,26 @@ function selectDelivery(o){ orderFlow.delivery = o; showStepDelivery(); }
 
 const PAYMENT_SUMMARY_KEY = "jc_multimedia_payment_summary";
 
+/* Refus du serveur (place_public_order) expliqués au client. */
+const ORDER_ERRORS = {
+  out_of_stock: "Un article de votre panier est en rupture de stock. Retirez-le puis réessayez.",
+  item_not_found: "Un article de votre panier n'est plus disponible. Retirez-le puis réessayez.",
+  invalid_phone: "Numéro de téléphone incorrect.",
+  invalid_name: "Nom incorrect.",
+  invalid_address: "Adresse trop longue.",
+  invalid_details: "Description trop longue.",
+  invalid_dimensions: "Dimensions incorrectes : retirez l'article puis réessayez.",
+  invalid_qty: "Quantité incorrecte dans le panier."
+};
 async function handleRealPayment(){
   const btn = document.getElementById('paymentNextBtn');
   if(btn){ btn.disabled = true; btn.textContent = 'Préparation du paiement…'; }
   try{
     const method = orderFlow.payment === 'Natcash' ? 'natcash' : (orderFlow.payment === 'Carte bancaire' ? 'carte' : 'moncash');
-    const { orderId, orderCode, items, total, payToken } = await createOrderRecord();
+    const { orderId, orderCode, items, total, payToken, error: orderError } = await createOrderRecord();
 
     if(!orderCode || !payToken){
-      showToast("Échec de la création de la commande. Réessayez.");
+      showToast(ORDER_ERRORS[orderError] || "Échec de la création de la commande. Réessayez.");
       if(btn){ btn.disabled = false; btn.textContent = 'Payer'; }
       return;
     }
@@ -2111,7 +2169,7 @@ async function handleRealPayment(){
 async function createOrderRecord(){
   const items = cartEntries();
   let total = cartTotal();
-  let orderCode = null, orderId = null, payToken = null;
+  let orderCode = null, orderId = null, payToken = null, orderError = null;
 
   if(!SUPABASE_ENABLED) return { orderId, orderCode, items, total, payToken };
 
@@ -2127,7 +2185,8 @@ async function createOrderRecord(){
         customer_address: orderFlow.customerAddress || null,
         payment: orderFlow.payment,
         delivery: orderFlow.delivery,
-        details: orderFlow.details || null,
+        // Les précisions de personnalisation étaient demandées puis perdues : on les joint.
+        details: [orderFlow.customize && orderFlow.customizationNotes ? 'Personnalisation : ' + orderFlow.customizationNotes : '', orderFlow.details].filter(Boolean).join('\n') || null,
         idempotency_key: orderFlow.idempotencyKey,
         lines
       }
@@ -2143,29 +2202,40 @@ async function createOrderRecord(){
     // le nom d'origine est seulement conservé pour affichage à l'admin.
     const filesToUpload = (orderFlow.uploadFiles || []).filter(Boolean).map(f => ({ file:f, label:null }));
     const modelFilesToUpload = (orderFlow.modelFiles || []).filter(Boolean).map(f => ({ file:f, label:'[Modèle] ' }));
-    for(const { file, label } of [...modelFilesToUpload, ...filesToUpload]){
+    const allFiles = orderFlow.filesSentFor === orderId ? [] : [...modelFilesToUpload, ...filesToUpload];
+    const payBtn = document.getElementById('paymentNextBtn');
+    let sent = 0, notSent = 0;
+    for(const { file, label } of allFiles){
+      if(payBtn) payBtn.textContent = `Envoi des fichiers… ${++sent}/${allFiles.length}`;
       try{
         const parts = file.name.split('.');
         const ext = ((parts.length > 1 ? parts.pop() : '') .toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,8)) || 'bin';
         const safePath = `${orderId}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
         const { error: upErr } = await db.storage.from('order-uploads').upload(safePath, file);
         if(upErr) throw upErr;
-        await db.from('order_uploads').insert({
+        const { error: rowErr } = await db.from('order_uploads').insert({
           order_id: orderId,
           original_filename: (label || '') + file.name,
           storage_path: safePath,
           mime_type: file.type,
           size_bytes: file.size
         });
-      }catch(e){ console.warn('file upload failed:', e); }
+        if(rowErr) throw rowErr;
+      }catch(e){ notSent++; console.warn('file upload failed:', e); }
+    }
+    orderFlow.filesSentFor = orderId; // un second essai de paiement ne renvoie pas les fichiers
+    if(notSent){
+      showToast(`${notSent} fichier${notSent>1?'s':''} non envoyé${notSent>1?'s':''} — envoyez-le${notSent>1?'s':''}-nous sur WhatsApp`);
+      await new Promise(r => setTimeout(r, 2500));
     }
   }catch(e){
     // Si la clé d'idempotence existe déjà (double clic malgré la
     // protection du bouton), on ne recrée jamais une seconde commande.
     console.warn('place_public_order failed:', e);
+    orderError = (e && e.message) || null;
   }
 
-  return { orderId, orderCode, items, total, payToken };
+  return { orderId, orderCode, items, total, payToken, error: orderError };
 }
 
 /* =========================================================
@@ -2202,8 +2272,7 @@ function logOrderLocal(record){
    Si Supabase est configuré : connexion par email + mot de passe
    (vrai compte Supabase Auth créé dans Authentication → Users),
    et le catalogue/réglages/commandes sont centralisés pour tous
-   les appareils. Sinon : repli sur l'ancien mot de passe local
-   (protège uniquement l'accès dans CE navigateur).
+   les appareils. Sans connexion au serveur, l'admin reste fermé.
    ========================================================= */
 async function attemptAdminLogin(){
   const errEl = document.getElementById('adminLoginError');
@@ -2219,14 +2288,8 @@ async function attemptAdminLogin(){
     }
     await enterAdminPanel();
   } else {
-    const val = document.getElementById('adminPwInput').value;
-    if(val === SETTINGS.adminPassword){
-      try{ sessionStorage.setItem('jc_admin_session','1'); }catch(e){}
-      await enterAdminPanel();
-    } else {
-      errEl.textContent = "Mot de passe incorrect.";
-      errEl.style.display = 'block';
-    }
+    errEl.textContent = "Connexion au serveur impossible. Vérifiez votre Internet puis rechargez la page.";
+    errEl.style.display = 'block';
   }
 }
 async function enterAdminPanel(){
@@ -2239,8 +2302,6 @@ async function checkAdminSession(){
   if(SUPABASE_ENABLED){
     const { data } = await db.auth.getSession();
     authed = !!data?.session;
-  } else {
-    try{ authed = sessionStorage.getItem('jc_admin_session') === '1'; }catch(e){}
   }
   if(authed){
     await enterAdminPanel();
@@ -2251,7 +2312,6 @@ async function checkAdminSession(){
 }
 async function adminLogout(){
   if(SUPABASE_ENABLED){ await db.auth.signOut(); }
-  try{ sessionStorage.removeItem('jc_admin_session'); }catch(e){}
   document.getElementById('adminPanel').style.display = 'none';
   document.getElementById('adminLogin').style.display = 'block';
   const pw = document.getElementById('adminPwInput'); if(pw) pw.value = '';
@@ -2401,7 +2461,8 @@ async function waAddContact(){
 }
 async function waDeleteContact(id){
   try{
-    await db.from('whatsapp_contacts').delete().eq('id', id);
+    const { error } = await db.from('whatsapp_contacts').delete().eq('id', id);
+    if(error) throw error;
     await renderAdminWhatsapp();
   }catch(e){ showToast("Échec de la suppression"); }
 }
@@ -2446,7 +2507,8 @@ async function waAddTemplate(){
 async function waDeleteTemplate(id){
   showConfirmModal("Retirer ce modèle de la liste ? (Ne le supprime pas de Twilio, juste d'ici.)", async () => {
     try{
-      await db.from('whatsapp_templates').delete().eq('id', id);
+      const { error } = await db.from('whatsapp_templates').delete().eq('id', id);
+      if(error) throw error;
       await renderAdminWhatsapp();
     }catch(e){ showToast("Échec de la suppression"); }
   });
@@ -2637,13 +2699,20 @@ async function renderAdminBanner(){
   `;
   renderAdminSlidesList();
 }
+/* Date de la base (UTC) → champ « datetime-local » (heure du téléphone). Sans ça,
+   chaque enregistrement décalait l'horaire de 5 heures. */
+function toLocalInput(iso){
+  if(!iso) return '';
+  const d = new Date(iso);
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+}
 function renderAdminSlidesList(){
   const container = document.getElementById('adminSlidesList');
   if(!container) return;
   container.innerHTML = ADMIN_SLIDES.map((s, idx) => `
     <div class="admin-item-row" id="adminslide-${s.id}">
       <div class="admin-item-summary" onclick="toggleAdminSlideEdit(${s.id})">
-        <span>${s.title || '(sans titre)'} ${!s.is_active ? '<span class="stock-flag" style="position:static;">Désactivé</span>' : ''}</span>
+        <span>${escapeHtml(s.title || '(sans titre)')} ${!s.is_active ? '<span class="stock-flag" style="position:static;">Désactivé</span>' : ''}</span>
         <div style="display:flex; gap:4px; margin-left:auto;">
           <button class="qty-btn" onclick="event.stopPropagation(); adminMoveSlide(${idx}, -1)" ${idx===0?'disabled':''} aria-label="Monter">↑</button>
           <button class="qty-btn" onclick="event.stopPropagation(); adminMoveSlide(${idx}, 1)" ${idx===ADMIN_SLIDES.length-1?'disabled':''} aria-label="Descendre">↓</button>
@@ -2660,13 +2729,13 @@ function renderAdminSlidesList(){
           <div class="admin-image-preview" id="slideimg-${s.id}-mobile" style="width:100%; height:120px;">${s.mobile_image_url ? `<img src="${s.mobile_image_url}" alt="">` : '<span>Pas de photo</span>'}</div>
           <input type="file" accept="image/*" id="slidefile-${s.id}-mobile">
         </div>
-        <div class="form-field"><label>Texte alternatif (accessibilité)</label><input type="text" id="slide-alt-${s.id}" value="${(s.alt_text||'').replace(/"/g,'&quot;')}"></div>
-        <div class="form-field"><label>Titre</label><input type="text" id="slide-title-${s.id}" value="${(s.title||'').replace(/"/g,'&quot;')}"></div>
-        <div class="form-field"><label>Sous-titre</label><input type="text" id="slide-subtitle-${s.id}" value="${(s.subtitle||'').replace(/"/g,'&quot;')}"></div>
-        <div class="form-field"><label>Texte du bouton</label><input type="text" id="slide-btntext-${s.id}" value="${(s.button_text||'').replace(/"/g,'&quot;')}"></div>
-        <div class="form-field"><label>Lien du bouton</label><input type="text" id="slide-btnurl-${s.id}" value="${(s.button_url||'').replace(/"/g,'&quot;')}" placeholder="/boutique"></div>
-        <div class="form-field"><label>Début de diffusion (optionnel)</label><input type="datetime-local" id="slide-start-${s.id}" value="${s.start_at ? s.start_at.slice(0,16) : ''}"></div>
-        <div class="form-field"><label>Fin de diffusion (optionnel)</label><input type="datetime-local" id="slide-end-${s.id}" value="${s.end_at ? s.end_at.slice(0,16) : ''}"></div>
+        <div class="form-field"><label>Texte alternatif (accessibilité)</label><input type="text" id="slide-alt-${s.id}" value="${escapeHtml(s.alt_text)}"></div>
+        <div class="form-field"><label>Titre</label><input type="text" id="slide-title-${s.id}" value="${escapeHtml(s.title)}"></div>
+        <div class="form-field"><label>Sous-titre</label><input type="text" id="slide-subtitle-${s.id}" value="${escapeHtml(s.subtitle)}"></div>
+        <div class="form-field"><label>Texte du bouton</label><input type="text" id="slide-btntext-${s.id}" value="${escapeHtml(s.button_text)}"></div>
+        <div class="form-field"><label>Lien du bouton</label><input type="text" id="slide-btnurl-${s.id}" value="${escapeHtml(s.button_url)}" placeholder="/boutique"></div>
+        <div class="form-field"><label>Début de diffusion (optionnel)</label><input type="datetime-local" id="slide-start-${s.id}" value="${toLocalInput(s.start_at)}"></div>
+        <div class="form-field"><label>Fin de diffusion (optionnel)</label><input type="datetime-local" id="slide-end-${s.id}" value="${toLocalInput(s.end_at)}"></div>
         <label class="check-row"><input type="checkbox" id="slide-active-${s.id}" ${s.is_active?'checked':''}> Actif</label>
         <div class="modal-actions">
           <button class="btn btn-primary" id="slidesave-${s.id}" onclick="adminSaveSlide(${s.id})">Enregistrer</button>
@@ -2681,17 +2750,9 @@ function toggleAdminSlideEdit(id){
   el.style.display = (el.style.display === 'none') ? 'block' : 'none';
 }
 async function adminMoveSlide(idx, dir){
-  const otherIdx = idx + dir;
-  if(otherIdx < 0 || otherIdx >= ADMIN_SLIDES.length) return;
-  const a = ADMIN_SLIDES[idx], b = ADMIN_SLIDES[otherIdx];
-  const aOrder = a.display_order, bOrder = b.display_order;
-  a.display_order = bOrder; b.display_order = aOrder;
-  [ADMIN_SLIDES[idx], ADMIN_SLIDES[otherIdx]] = [ADMIN_SLIDES[otherIdx], ADMIN_SLIDES[idx]];
+  const saving = saveNewOrder('hero_slides', 'display_order', 'display_order', ADMIN_SLIDES, idx, dir);
   renderAdminSlidesList();
-  try{
-    await db.from('hero_slides').update({ display_order: a.display_order }).eq('id', a.id);
-    await db.from('hero_slides').update({ display_order: b.display_order }).eq('id', b.id);
-  }catch(e){ console.error(e); }
+  await saving;
 }
 async function adminSaveSlide(id){
   const slide = ADMIN_SLIDES.find(s => s.id === id);
@@ -2759,7 +2820,7 @@ async function adminAddSlide(){
   try{
     const maxOrder = ADMIN_SLIDES.reduce((m,s)=>Math.max(m,s.display_order||0), 0);
     const { data, error } = await db.from('hero_slides').insert({
-      image_url: 'https://placehold.co/1600x700?text=Ajoutez+une+image',
+      image_url: '/og-image.png',
       title: 'Nouveau slide', display_order: maxOrder + 1, is_active: false
     }).select().single();
     if(error) throw error;
@@ -2863,8 +2924,9 @@ async function renderAdminFiles(){
     }
     const cards = [];
     adminGalleryItems = [];
-    for(const f of data){
-      const item = await buildGalleryItem(f, 60*60*24*365*10);
+    const built = await Promise.all(data.map(f => buildGalleryItem(f, 3600)));
+    for(const [n, f] of data.entries()){
+      const item = built[n];
       const idx = item ? adminGalleryItems.push(item) - 1 : -1;
       const order = f.orders || {};
       cards.push(`
@@ -2888,7 +2950,7 @@ async function renderAdminFiles(){
       `);
     }
     el.innerHTML = `
-      <div class="admin-note">Tous les fichiers envoyés par vos clients, du plus récent au plus ancien. Les liens n'expirent pas.</div>
+      <div class="admin-note">Tous les fichiers envoyés par vos clients, du plus récent au plus ancien. Pour protéger vos clients, chaque lien est valable 1 heure (rouvrez l'onglet pour en obtenir un nouveau).</div>
       ${cards.join('')}
     `;
   }catch(e){
@@ -2944,18 +3006,18 @@ function renderAdminPortfolioList(){
   container.innerHTML = ADMIN_PORTFOLIO.map((p, idx) => `
     <div class="admin-item-row" id="adminportfolio-${p.id}">
       <div class="admin-item-summary" onclick="toggleAdminPortfolioEdit(${p.id})">
-        <span>${p.title || '(sans titre)'} ${!p.is_active ? '<span class="stock-flag" style="position:static;">Désactivé</span>' : ''}</span>
+        <span>${escapeHtml(p.title || '(sans titre)')} ${!p.is_active ? '<span class="stock-flag" style="position:static;">Désactivé</span>' : ''}</span>
         <div style="display:flex; gap:4px; margin-left:auto;">
           <button class="qty-btn" onclick="event.stopPropagation(); adminMovePortfolioItem(${idx}, -1)" ${idx===0?'disabled':''} aria-label="Monter">↑</button>
           <button class="qty-btn" onclick="event.stopPropagation(); adminMovePortfolioItem(${idx}, 1)" ${idx===ADMIN_PORTFOLIO.length-1?'disabled':''} aria-label="Descendre">↓</button>
         </div>
       </div>
       <div class="admin-item-edit" id="adminportfolioedit-${p.id}" style="display:none;">
-        <div class="form-field"><label>Titre</label><input type="text" id="pf-title-${p.id}" value="${(p.title||'').replace(/"/g,'&quot;')}"></div>
-        <div class="form-field"><label>Catégorie (ex : Branding, Web Design, Impression…)</label><input type="text" id="pf-category-${p.id}" value="${(p.category||'').replace(/"/g,'&quot;')}"></div>
-        <div class="form-field"><label>Client (optionnel)</label><input type="text" id="pf-client-${p.id}" value="${(p.client_name||'').replace(/"/g,'&quot;')}"></div>
-        <div class="form-field"><label>Description</label><input type="text" id="pf-desc-${p.id}" value="${(p.description||'').replace(/"/g,'&quot;')}"></div>
-        <div class="form-field"><label>Lien du projet (optionnel)</label><input type="text" id="pf-url-${p.id}" value="${(p.project_url||'').replace(/"/g,'&quot;')}" placeholder="https://…"></div>
+        <div class="form-field"><label>Titre</label><input type="text" id="pf-title-${p.id}" value="${escapeHtml(p.title)}"></div>
+        <div class="form-field"><label>Catégorie (ex : Branding, Web Design, Impression…)</label><input type="text" id="pf-category-${p.id}" value="${escapeHtml(p.category)}"></div>
+        <div class="form-field"><label>Client (optionnel)</label><input type="text" id="pf-client-${p.id}" value="${escapeHtml(p.client_name)}"></div>
+        <div class="form-field"><label>Description</label><input type="text" id="pf-desc-${p.id}" value="${escapeHtml(p.description)}"></div>
+        <div class="form-field"><label>Lien du projet (optionnel)</label><input type="text" id="pf-url-${p.id}" value="${escapeHtml(p.project_url)}" placeholder="https://…"></div>
         <div class="form-field">
           <label>Photos (jusqu'à 3)</label>
           <div class="admin-image-row">
@@ -2990,17 +3052,9 @@ function previewAdminPortfolioImage(id, slot){
   reader.readAsDataURL(file);
 }
 async function adminMovePortfolioItem(idx, dir){
-  const otherIdx = idx + dir;
-  if(otherIdx < 0 || otherIdx >= ADMIN_PORTFOLIO.length) return;
-  const a = ADMIN_PORTFOLIO[idx], b = ADMIN_PORTFOLIO[otherIdx];
-  const aOrder = a.display_order, bOrder = b.display_order;
-  a.display_order = bOrder; b.display_order = aOrder;
-  [ADMIN_PORTFOLIO[idx], ADMIN_PORTFOLIO[otherIdx]] = [ADMIN_PORTFOLIO[otherIdx], ADMIN_PORTFOLIO[idx]];
+  const saving = saveNewOrder('portfolio_items', 'display_order', 'display_order', ADMIN_PORTFOLIO, idx, dir);
   renderAdminPortfolioList();
-  try{
-    await db.from('portfolio_items').update({ display_order: a.display_order }).eq('id', a.id);
-    await db.from('portfolio_items').update({ display_order: b.display_order }).eq('id', b.id);
-  }catch(e){ console.error(e); }
+  await saving;
 }
 async function adminSavePortfolioItem(id){
   const p = ADMIN_PORTFOLIO.find(x => x.id === id);
@@ -3110,7 +3164,7 @@ function renderAdminContent(){
   const note = SUPABASE_ENABLED
     ? "Ces textes sont enregistrés dans Supabase et visibles immédiatement par tous vos visiteurs."
     : "⚠️ Supabase n'est pas configuré : ces textes restent enregistrés uniquement sur cet appareil/navigateur.";
-  const esc = v => (v||'').replace(/"/g,'&quot;');
+  const esc = escapeHtml;
   document.getElementById('adminTab-content').innerHTML = `
     <div class="admin-note">${note}</div>
 
@@ -3157,21 +3211,21 @@ function renderAdminContent(){
     <div class="form-field"><label>Titre</label><input type="text" id="p-conf-title" value="${esc(p.confidentialite_title)}"></div>
     <div class="form-field">
       <label>Contenu — une ligne vide sépare les paragraphes ; faites précéder un titre de section par "## "</label>
-      <textarea id="p-conf-content" rows="8" style="width:100%; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface2); color:var(--text); font-family:inherit; font-size:.9rem;">${(p.confidentialite_content||'')}</textarea>
+      <textarea id="p-conf-content" rows="8" style="width:100%; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface2); color:var(--text); font-family:inherit; font-size:.9rem;">${escapeHtml(p.confidentialite_content)}</textarea>
     </div>
 
     <h3>Conditions générales</h3>
     <div class="form-field"><label>Titre</label><input type="text" id="p-cond-title" value="${esc(p.conditions_title)}"></div>
     <div class="form-field">
       <label>Contenu</label>
-      <textarea id="p-cond-content" rows="8" style="width:100%; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface2); color:var(--text); font-family:inherit; font-size:.9rem;">${(p.conditions_content||'')}</textarea>
+      <textarea id="p-cond-content" rows="8" style="width:100%; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface2); color:var(--text); font-family:inherit; font-size:.9rem;">${escapeHtml(p.conditions_content)}</textarea>
     </div>
 
     <h3>Livraison &amp; retours</h3>
     <div class="form-field"><label>Titre</label><input type="text" id="p-livr-title" value="${esc(p.livraison_title)}"></div>
     <div class="form-field">
       <label>Contenu</label>
-      <textarea id="p-livr-content" rows="8" style="width:100%; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface2); color:var(--text); font-family:inherit; font-size:.9rem;">${(p.livraison_content||'')}</textarea>
+      <textarea id="p-livr-content" rows="8" style="width:100%; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface2); color:var(--text); font-family:inherit; font-size:.9rem;">${escapeHtml(p.livraison_content)}</textarea>
     </div>
 
     <h3>Page Suivre ma commande</h3>
@@ -3192,8 +3246,8 @@ function renderAdminFaqList(){
   container.innerHTML = ADMIN_FAQ_DRAFT.map((item, i) => `
     <div class="admin-item-row">
       <div class="admin-item-edit" style="display:block;">
-        <div class="form-field"><label>Question ${i+1}</label><input type="text" value="${(item.question||'').replace(/"/g,'&quot;')}" oninput="ADMIN_FAQ_DRAFT[${i}].question = this.value"></div>
-        <div class="form-field"><label>Réponse</label><input type="text" value="${(item.answer||'').replace(/"/g,'&quot;')}" oninput="ADMIN_FAQ_DRAFT[${i}].answer = this.value"></div>
+        <div class="form-field"><label>Question ${i+1}</label><input type="text" value="${escapeHtml(item.question)}" oninput="ADMIN_FAQ_DRAFT[${i}].question = this.value"></div>
+        <div class="form-field"><label>Réponse</label><input type="text" value="${escapeHtml(item.answer)}" oninput="ADMIN_FAQ_DRAFT[${i}].answer = this.value"></div>
         <button class="btn btn-ghost" type="button" onclick="adminRemoveFaqItem(${i})">Supprimer cette question</button>
       </div>
     </div>
@@ -3261,8 +3315,10 @@ async function adminSaveContent(){
       const { error: pcError } = await db.from('page_content').upsert(pageContentRows);
       if(pcError) throw pcError;
     }catch(e){
-      showToast("Échec de l'enregistrement Supabase — vérifiez votre connexion.");
+      showToast("Échec de l'enregistrement — vérifiez votre connexion.");
       console.error(e);
+      if(btn){ btn.disabled = false; btn.textContent = 'Enregistrer tout le contenu'; }
+      return; // le texte saisi reste à l'écran
     }
     if(btn){ btn.disabled = false; btn.textContent = 'Enregistrer tout le contenu'; }
   }
@@ -3290,9 +3346,17 @@ async function renderAdminDashboard(){
 async function getPageViewsForAdmin(){
   if(!SUPABASE_ENABLED) return [];
   try{
-    const { data, error } = await db.from('page_views').select('page, item_id, created_at').order('created_at', { ascending:false }).limit(20000);
-    if(error) throw error;
-    return (data||[]).map(r => ({ page: r.page, itemId: r.item_id, date: new Date(r.created_at).getTime() }));
+    // La base renvoie 1000 lignes au maximum par appel : sans pagination, le
+    // compteur de visites resterait bloqué à 1000.
+    const PAGE = 1000, all = [];
+    for(let from = 0; from < 20000; from += PAGE){
+      const { data, error } = await db.from('page_views').select('page, item_id, created_at')
+        .order('created_at', { ascending:false }).order('id', { ascending:false }).range(from, from + PAGE - 1);
+      if(error) throw error;
+      all.push(...(data || []));
+      if(!data || data.length < PAGE) break;
+    }
+    return all.map(r => ({ page: r.page, itemId: r.item_id, date: new Date(r.created_at).getTime() }));
   }catch(e){
     console.warn('page_views fetch failed:', e);
     return [];
@@ -3310,7 +3374,7 @@ function getDashboardDateRange(){
   } else if(ADMIN_DASHBOARD_PERIOD === 'mois'){
     from = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
   } else if(ADMIN_DASHBOARD_PERIOD === 'custom'){
-    from = ADMIN_DASHBOARD_CUSTOM_FROM ? new Date(ADMIN_DASHBOARD_CUSTOM_FROM).getTime() : null;
+    from = ADMIN_DASHBOARD_CUSTOM_FROM ? new Date(ADMIN_DASHBOARD_CUSTOM_FROM + 'T00:00:00').getTime() : null;
     to = ADMIN_DASHBOARD_CUSTOM_TO ? new Date(ADMIN_DASHBOARD_CUSTOM_TO + 'T23:59:59').getTime() : null;
   }
   return { from, to };
@@ -3657,27 +3721,30 @@ function renderAdminItemList(kind){
   const container = document.getElementById(kind==='products' ? 'adminProductsList' : 'adminServicesList');
   container.innerHTML = CATALOG[kind].map((item, idx) => adminItemRowHTML(kind, item, idx, CATALOG[kind].length)).join('') || '<p class="card-sub">Aucun article.</p>';
 }
+/* Échange deux lignes puis renumérote 1, 2, 3… : n'écrit que les lignes dont
+   le numéro change. Fonctionne même si plusieurs lignes avaient le même numéro. */
+async function saveNewOrder(table, column, field, arr, idx, dir){
+  const other = idx + dir;
+  if(other < 0 || other >= arr.length) return false;
+  [arr[idx], arr[other]] = [arr[other], arr[idx]];
+  const changed = arr.map((row, i) => ({ row, pos: i + 1 })).filter(x => x.row[field] !== x.pos);
+  changed.forEach(x => { x.row[field] = x.pos; });
+  if(!SUPABASE_ENABLED) return true;
+  const results = await Promise.all(changed.map(x => db.from(table).update({ [column]: x.pos }).eq('id', x.row.id)));
+  const bad = results.find(r => r.error);
+  if(bad){
+    console.error(bad.error);
+    showToast("Échec de l'enregistrement de l'ordre — rechargez la page");
+  }
+  return !bad;
+}
 async function adminMoveCatalogItem(kind, idx, dir){
-  const arr = CATALOG[kind];
-  const otherIdx = idx + dir;
-  if(otherIdx < 0 || otherIdx >= arr.length) return;
-  const a = arr[idx], b = arr[otherIdx];
-  const aOrder = a.sortOrder ?? idx, bOrder = b.sortOrder ?? otherIdx;
-  a.sortOrder = bOrder; b.sortOrder = aOrder;
-  [arr[idx], arr[otherIdx]] = [arr[otherIdx], arr[idx]];
+  const saving = saveNewOrder('catalog_items', 'sort_order', 'sortOrder', CATALOG[kind], idx, dir);
   renderAdminItemList(kind);
   rebuildIndex();
   renderGrid();
   saveCatalogLocal();
-  if(SUPABASE_ENABLED){
-    try{
-      await db.from('catalog_items').update({ sort_order: a.sortOrder }).eq('id', a.id);
-      await db.from('catalog_items').update({ sort_order: b.sortOrder }).eq('id', b.id);
-    }catch(e){
-      showToast("Échec de l'enregistrement de l'ordre");
-      console.error(e);
-    }
-  }
+  await saving;
 }
 function adminItemRowHTML(kind, item, idx, total){
   const isService = kind === 'services';
@@ -3688,7 +3755,7 @@ function adminItemRowHTML(kind, item, idx, total){
   return `
   <div class="admin-item-row" id="adminrow-${item.id}">
     <div class="admin-item-summary" onclick="toggleAdminEdit('${item.id}')">
-      <span>${item.name || '(sans nom)'} ${item.code ? `<span class="item-code-tag">${item.code}</span>` : ''}</span>
+      <span>${escapeHtml(item.name || '(sans nom)')} ${item.code ? `<span class="item-code-tag">${escapeHtml(item.code)}</span>` : ''}</span>
       <span class="admin-item-price">${priceLabel}</span>
       ${!isService && item.inStock===false ? '<span class="stock-flag" style="position:static;">Rupture</span>' : ''}
       <div style="display:flex; gap:4px;">
@@ -3697,8 +3764,8 @@ function adminItemRowHTML(kind, item, idx, total){
       </div>
     </div>
     <div class="admin-item-edit" id="adminedit-${item.id}" style="display:none;">
-      <div class="form-field"><label>Nom</label><input type="text" id="f-name-${item.id}" value="${(item.name||'').replace(/"/g,'&quot;')}"></div>
-      <div class="form-field"><label>${isService?'Description':'Utilité'}</label><input type="text" id="f-desc-${item.id}" value="${((item.utility||item.description)||'').replace(/"/g,'&quot;')}"></div>
+      <div class="form-field"><label>Nom</label><input type="text" id="f-name-${item.id}" value="${escapeHtml(item.name)}"></div>
+      <div class="form-field"><label>${isService?'Description':'Utilité'}</label><input type="text" id="f-desc-${item.id}" value="${escapeHtml(item.utility||item.description)}"></div>
       <div class="form-field">
         <label>Photos (jusqu'à 3)</label>
         <div class="admin-image-row">
@@ -3738,8 +3805,8 @@ function adminItemRowHTML(kind, item, idx, total){
       </div>
       <h3 style="margin:18px 0 4px; font-size:.95rem;">SEO de cette fiche (optionnel)</h3>
       <div class="admin-note" style="margin-bottom:10px;">Si laissé vide, un titre/description sont générés automatiquement à partir du nom et de la description ci-dessus.</div>
-      <div class="form-field"><label>Titre pour Google (optionnel)</label><input type="text" id="f-seotitle-${item.id}" value="${(item.seoTitle||'').replace(/"/g,'&quot;')}" placeholder="${escapeHtml(item.name)} — JC Multimedia"></div>
-      <div class="form-field"><label>Description pour Google (optionnel)</label><input type="text" id="f-seodesc-${item.id}" value="${(item.seoDescription||'').replace(/"/g,'&quot;')}" placeholder="${escapeHtml(((item.utility||item.description)||'').slice(0,80))}"></div>
+      <div class="form-field"><label>Titre pour Google (optionnel)</label><input type="text" id="f-seotitle-${item.id}" value="${escapeHtml(item.seoTitle)}" placeholder="${escapeHtml(item.name)} — JC Multimedia"></div>
+      <div class="form-field"><label>Description pour Google (optionnel)</label><input type="text" id="f-seodesc-${item.id}" value="${escapeHtml(item.seoDescription)}" placeholder="${escapeHtml(((item.utility||item.description)||'').slice(0,80))}"></div>
       <div class="modal-actions">
         <button class="btn btn-primary" onclick="adminSaveItem('${kind}','${item.id}')" id="save-${item.id}">Enregistrer</button>
         <button class="btn btn-ghost" onclick="adminDeleteItem('${kind}','${item.id}')">Supprimer</button>
@@ -3784,7 +3851,9 @@ async function adminSaveItem(kind, id){
   const item = CATALOG[kind].find(i => i.id === id);
   if(!item) return;
   const btn = document.getElementById('save-'+id);
-  item.name = document.getElementById('f-name-'+id).value.trim();
+  const newName = document.getElementById('f-name-'+id).value.trim();
+  if(!newName){ showToast("Indiquez le nom de l'article"); return; }
+  item.name = newName;
 
   // L'adresse publique se resynchronise automatiquement avec le nom
   // actuel à chaque enregistrement — jamais de saisie manuelle.
@@ -3837,8 +3906,10 @@ async function adminSaveItem(kind, id){
       const { error } = await db.from('catalog_items').upsert(itemToRow(kind, item));
       if(error) throw error;
     }catch(e){
-      showToast("Échec de l'enregistrement Supabase — vérifiez votre connexion.");
+      showToast("Échec de l'enregistrement — vérifiez votre connexion.");
       console.error(e);
+      if(btn){ btn.disabled = false; btn.textContent = 'Enregistrer'; }
+      return; // le formulaire reste ouvert, rien n'est perdu
     }
     if(btn){ btn.disabled = false; btn.textContent = 'Enregistrer'; }
   } else if(filesToUpload.length){
@@ -3852,16 +3923,17 @@ async function adminSaveItem(kind, id){
 }
 async function adminDeleteItem(kind, id){
   showConfirmModal("Supprimer définitivement cet article du catalogue ?", async () => {
-    CATALOG[kind] = CATALOG[kind].filter(i => i.id !== id);
     if(SUPABASE_ENABLED){
       try{
         const { error } = await db.from('catalog_items').delete().eq('id', id);
         if(error) throw error;
       }catch(e){
-        showToast("Échec de la suppression Supabase — vérifiez votre connexion.");
+        showToast("Échec de la suppression — vérifiez votre connexion.");
         console.error(e);
+        return;
       }
     }
+    CATALOG[kind] = CATALOG[kind].filter(i => i.id !== id);
     saveCatalogLocal();
     rebuildIndex();
     renderGrid();
@@ -3874,17 +3946,20 @@ async function adminAddItem(kind){
   const base = kind === 'services'
     ? { id, name:"Nouveau service", description:"Description à compléter.", startingPrice:0, imageUrls:[] }
     : { id, name:"Nouveau produit", utility:"Utilité à compléter.", price:0, customizable:false, inStock:true, imageUrls:[] };
-  CATALOG[kind].push(base);
-  uiQty[id] = 1;
+  // Placé à la fin de la liste (l'ordre était toujours 0, donc imprévisible)
+  base.sortOrder = CATALOG[kind].reduce((m, i) => Math.max(m, i.sortOrder || 0), 0) + 1;
   if(SUPABASE_ENABLED){
     try{
-      const { error } = await db.from('catalog_items').insert(itemToRow(kind, base));
+      const { error } = await db.from('catalog_items').insert({ ...itemToRow(kind, base), sort_order: base.sortOrder });
       if(error) throw error;
     }catch(e){
-      showToast("Échec de la création Supabase — vérifiez votre connexion.");
+      showToast("Échec de la création — vérifiez votre connexion.");
       console.error(e);
+      return;
     }
   }
+  CATALOG[kind].push(base);
+  uiQty[id] = 1;
   saveCatalogLocal();
   rebuildIndex();
   renderGrid();
@@ -4038,7 +4113,8 @@ async function adminSavePromo(id){
     } else {
       const { error } = await db.from('promo_codes').update({ name, code, discount_percent: percent, active }).eq('id', realId);
       if(error) throw error;
-      await db.from('promo_code_items').delete().eq('promo_code_id', realId);
+      const { error: delError } = await db.from('promo_code_items').delete().eq('promo_code_id', realId);
+      if(delError) throw delError;
     }
 
     if(selectedIds.length){
@@ -4051,7 +4127,7 @@ async function adminSavePromo(id){
     await refreshPromos();
     await renderAdminPromos();
   }catch(e){
-    showToast("Échec de l'enregistrement — le code est peut-être déjà utilisé");
+    showToast(e && e.code === '23505' ? "Ce code existe déjà : choisissez-en un autre" : "Échec de l'enregistrement — vérifiez votre connexion");
     console.error(e);
     if(btn){ btn.disabled = false; btn.textContent = 'Enregistrer'; }
   }
@@ -4168,6 +4244,7 @@ async function adminUpdatePaymentStatus(paymentId, newStatus){
   }catch(e){
     showToast("Échec de la mise à jour du paiement");
     console.error(e);
+    renderAdminOrders(); // réaffiche la vraie valeur
   }
 }
 async function adminUpdateOrderStatus(orderId, newStatus){
@@ -4179,6 +4256,7 @@ async function adminUpdateOrderStatus(orderId, newStatus){
   }catch(e){
     showToast("Échec de la mise à jour du statut");
     console.error(e);
+    renderAdminOrders(); // réaffiche la vraie valeur
   }
 }
 /* Suppression de TOUT l'historique : irréversible, donc on exige de
@@ -4228,13 +4306,13 @@ async function exportOrdersCSV(){
     if(/^[=+\-@\t\r]/.test(s)) s = "'" + s;
     return s;
   };
-  let csv = "Date,Nom,Telephone,Adresse,Articles,Total USD,Total HTG,Taux utilise,Paiement,Livraison\n";
+  let csv = "\ufeffCode,Statut,Statut paiement,Date,Nom,Telephone,Adresse,Articles,Total USD,Total HTG,Taux utilise,Paiement,Livraison\n";
   orders.forEach(o => {
     const items = (o.items||[]).map(i => isExtraOrderLine(i) ? csvSafe(i.name) : `${csvSafe(i.name)} x${Number(i.qty)||0}`).join(' | ');
     const rate = o.exchangeRate || SETTINGS.exchangeRate;
     const htgTotal = Number(o.total)||0;
     const usdTotal = rate ? htgTotal / rate : 0;
-    csv += `"${new Date(o.date).toLocaleString('fr-FR')}","${csvSafe(o.customerName)}","${csvSafe(o.customerPhone)}","${csvSafe(o.customerAddress)}","${items}",${usdTotal.toFixed(2)},${htgTotal.toFixed(2)},${rate},"${csvSafe(o.payment)}","${csvSafe(o.delivery)}"\n`;
+    csv += `"${csvSafe(o.code)}","${csvSafe(o.status)}","${csvSafe(o.paymentRecord && o.paymentRecord.status)}","${new Date(o.date).toLocaleString('fr-FR')}","${csvSafe(o.customerName)}","${csvSafe(o.customerPhone)}","${csvSafe(o.customerAddress)}","${items}",${usdTotal.toFixed(2)},${htgTotal.toFixed(2)},${rate},"${csvSafe(o.payment)}","${csvSafe(o.delivery)}"\n`;
   });
   const blob = new Blob([csv], { type:'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
@@ -4246,17 +4324,9 @@ async function exportOrdersCSV(){
 
 /* ---- Réglages ---- */
 function renderAdminSettings(){
-  const pwSection = SUPABASE_ENABLED ? `
+  const pwSection = `
     <h3 style="margin-top:32px;">Mot de passe admin</h3>
     <div class="admin-note">La connexion admin utilise maintenant Supabase Auth (email + mot de passe). Pour changer le mot de passe, allez dans votre projet Supabase → Authentication → Users → sélectionnez votre compte → "Send password recovery" (ou modifiez-le directement là).</div>
-  ` : `
-    <h3 style="margin-top:32px;">Changer le mot de passe admin</h3>
-    <div class="admin-note">⚠️ Supabase n'est pas configuré : ce mot de passe protège uniquement l'accès à cette page dans ce navigateur — ce n'est pas un système de sécurité serveur.</div>
-    <div class="form-field">
-      <label for="s-newpw">Nouveau mot de passe (4 caractères minimum)</label>
-      <input type="password" id="s-newpw">
-    </div>
-    <button class="btn btn-ghost" onclick="adminChangePassword()">Changer le mot de passe</button>
   `;
   const supabaseNote = SUPABASE_ENABLED
     ? `<div class="admin-note">Numéro et taux enregistrés dans Supabase — visibles immédiatement par tous vos clients, sur tous les appareils.</div>`
@@ -4334,6 +4404,8 @@ async function optimizeAllImages(){
           if(!resp.ok) throw new Error('Téléchargement échoué');
           const blob = await resp.blob();
           const compressed = await compressImageBlob(blob);
+          // Déjà légère : on n'y touche pas (recompresser à chaque fois abîme la photo)
+          if(compressed.size > blob.size * 0.85){ done++; continue; }
           const { error } = await db.storage.from(job.bucket).upload(path, compressed, { upsert:true, contentType:'image/jpeg' });
           if(error) throw error;
           done++;
@@ -4349,7 +4421,7 @@ async function optimizeAllImages(){
   );
 }
 async function adminSaveSettings(){
-  const val = document.getElementById('s-whatsapp').value.trim();
+  const val = document.getElementById('s-whatsapp').value.replace(/\D/g,'');
   SETTINGS.whatsapp = val || SETTINGS.whatsapp;
   const rateVal = parseFloat(document.getElementById('s-rate').value);
   if(rateVal && rateVal > 0) SETTINGS.exchangeRate = rateVal;
@@ -4371,8 +4443,10 @@ async function adminSaveSettings(){
       });
       if(error) throw error;
     }catch(e){
-      showToast("Échec de l'enregistrement Supabase — vérifiez votre connexion.");
+      showToast("Échec de l'enregistrement — vérifiez votre connexion.");
       console.error(e);
+      if(btn){ btn.disabled = false; btn.textContent = 'Enregistrer'; }
+      return;
     }
     if(btn){ btn.disabled = false; btn.textContent = 'Enregistrer'; }
   }
@@ -4380,15 +4454,6 @@ async function adminSaveSettings(){
   renderGrid();
   showToast("Réglages enregistrés");
 }
-function adminChangePassword(){
-  const val = document.getElementById('s-newpw').value.trim();
-  if(val.length < 4){ showToast("Mot de passe trop court (4 caractères min.)"); return; }
-  SETTINGS.adminPassword = val;
-  saveSettingsLocal();
-  document.getElementById('s-newpw').value = '';
-  showToast("Mot de passe mis à jour");
-}
-
 /* =========================================================
    INIT
    1) Affichage immédiat avec les valeurs par défaut / le cache

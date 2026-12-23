@@ -1,0 +1,5 @@
+# Fichiers de travail : utiles dans le dépôt, jamais servis sur le site public.
+*.md
+/supabase
+/scripts
+/seo.config.json
