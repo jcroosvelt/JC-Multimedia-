@@ -1,7 +1,17 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
-// Version durcie (audit 25/11/2026). Voir ../README.md
+// Reçoit les notifications automatiques (webhooks) de PLOP PLOP dès
+// qu'un paiement change de statut, vérifie leur authenticité via la
+// signature HMAC-SHA256, puis met à jour le paiement correspondant.
+// verify_jwt est désactivé car PLOP PLOP ne peut pas fournir de jeton
+// Supabase — l'authenticité est garantie par la signature HMAC ci-dessous.
+//
+// Le rapprochement se fait par payments.reference (référence unique de
+// CETTE tentative de paiement, pas le code de commande) — indispensable
+// pour permettre plusieurs tentatives sur une même commande (réessai
+// après échec/annulation) sans collision de référence côté PLOP PLOP.
+
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const CLIENT_SECRET = Deno.env.get("PLOPPLOP_CLIENT_SECRET");
@@ -22,56 +32,48 @@ async function verifySignature(rawBody: string, signatureHeader: string | null, 
 }
 
 Deno.serve(async (req: Request) => {
-  if (req.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
+  if (req.method !== "POST") {
+    return new Response("Method Not Allowed", { status: 405 });
+  }
 
   const rawBody = await req.text();
   const signature = req.headers.get("x-webhook-signature");
 
-  if (!CLIENT_SECRET) {
-    console.warn("PLOPPLOP_CLIENT_SECRET non configuré — webhook ignoré par sécurité.");
+  if (CLIENT_SECRET) {
+    const valid = await verifySignature(rawBody, signature, CLIENT_SECRET);
+    if (!valid) return new Response("Signature invalide", { status: 401 });
+  } else {
+    console.warn("PLOPPLOP_CLIENT_SECRET non configuré — webhook reçu mais ignoré par sécurité.");
     return new Response("OK (non configuré)", { status: 200 });
-  }
-  if (!(await verifySignature(rawBody, signature, CLIENT_SECRET))) {
-    return new Response("Signature invalide", { status: 401 });
   }
 
   let payload: any;
-  try { payload = JSON.parse(rawBody); } catch { return new Response("JSON invalide", { status: 400 }); }
-
-  const { event, transaction } = payload || {};
-  if (event !== "transaction.status_changed" || !transaction) return new Response("OK", { status: 200 });
-
-  const reference = String(transaction.reference_id || "");
-  const newStatus = transaction.new_status;
-  const transactionId = transaction.transaction_id;
-  if (!reference || reference.length > 120) return new Response("OK (incomplet)", { status: 200 });
-
-  const mappedStatus = newStatus === "ok" ? "Confirmé" : newStatus === "failed" ? "Refusé" : "En attente";
-  const supabase = createClient(SUPABASE_URL, SERVICE_ROLE_KEY);
-
-  // Montant : si le fournisseur l'envoie, il doit correspondre au montant attendu.
-  if (mappedStatus === "Confirmé") {
-    const received = Number(transaction.amount ?? transaction.montant);
-    if (Number.isFinite(received) && received > 0) {
-      const { data: pay } = await supabase.from("payments").select("amount").eq("reference", reference).maybeSingle();
-      if (pay && Math.round(Number(pay.amount)) !== Math.round(received)) {
-        console.log("webhook_montant_different", JSON.stringify({ reference, attendu: pay.amount, recu: received }));
-        // Reste non confirmé, mais avec une note : l'argent a pu arriver, à vérifier à la main.
-        await supabase.from("payments").update({
-          comment: `À vérifier : PLOP PLOP annonce ${received} HTG reçus au lieu de ${pay.amount} HTG`,
-          updated_at: new Date().toISOString(),
-        }).eq("reference", reference).neq("status", "Confirmé");
-        return new Response("OK (montant différent, non confirmé)", { status: 200 });
-      }
-    }
+  try {
+    payload = JSON.parse(rawBody);
+  } catch {
+    return new Response("JSON invalide", { status: 400 });
   }
 
-  // Ne jamais rétrograder un paiement déjà confirmé.
+  const { event, transaction } = payload || {};
+  if (event !== "transaction.status_changed" || !transaction) {
+    return new Response("OK", { status: 200 });
+  }
+
+  const reference = transaction.reference_id;
+  const newStatus = transaction.new_status;
+  const transactionId = transaction.transaction_id;
+
+  if (!reference) return new Response("OK (incomplet)", { status: 200 });
+
+  const mappedStatus = newStatus === "ok" ? "Confirmé" : newStatus === "failed" ? "Refusé" : "En attente";
+
+  const supabase = createClient(SUPABASE_URL, SERVICE_ROLE_KEY);
+
   await supabase.from("payments").update({
     status: mappedStatus,
-    comment: transactionId ? `PLOP PLOP tx: ${String(transactionId).slice(0, 80)}` : null,
-    updated_at: new Date().toISOString(),
-  }).eq("reference", reference).neq("status", "Confirmé");
+    comment: transactionId ? `PLOP PLOP tx: ${transactionId}` : null,
+    updated_at: new Date().toISOString()
+  }).eq("reference", reference);
 
   return new Response("OK", { status: 200 });
 });

@@ -1,8 +1,11 @@
-# Fonctions Edge durcies (en service depuis le 23/12/2026)
+# Fonctions Edge de paiement
 
-plopplop-webhook v7 et verify-payment v6. Testées en simulation et appelées en
-ligne ; le premier paiement réel après activation reste à vérifier.
-Retour arrière : redéployer les fichiers `*.avant-20261223.ts.txt` de ce dossier.
+`plopplop-webhook/index.ts` et `verify-payment/index.ts` : versions **en service**
+(version d'origine, remise le 23/12/2026 à la demande de Joseph).
+
+Les fichiers `*.durcie.ts.txt` sont les versions renforcées, **non en service**.
+Elles ont été actives quelques minutes le 23/12/2026, sans aucun paiement réel.
+Ce qu'elles ajoutent :
 
 ## plopplop-webhook
 - Ne rétrograde jamais un paiement déjà « Confirmé » (un webhook « failed » rejoué
