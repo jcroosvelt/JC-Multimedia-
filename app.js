@@ -4210,6 +4210,7 @@ function orderRowHTML(o){
     ${(o.id && SUPABASE_ENABLED) ? `<button class="btn btn-wa recu-order-btn" style="margin-top:10px;" data-order-id="${Number(o.id)}" onclick="recuFromOrder(${Number(o.id)})">🧾 Faire le reçu</button>` : ''}
     <div class="form-field" style="margin-top:10px;"><label>Statut de la commande</label>${statusSelect}</div>
     ${paymentSelect ? `<div class="form-field"><label>Statut du paiement (${escapeHtml(o.payment) || '—'})</label>${paymentSelect}</div>` : `<div class="card-sub">Paiement : ${escapeHtml(o.payment) || '—'}</div>`}
+    ${(o.paymentRecord && o.paymentRecord.status !== 'Confirmé' && /^À vérifier/.test(o.paymentRecord.comment||'')) ? `<div class="admin-note" style="margin-top:8px;"><strong>⚠️ ${escapeHtml(o.paymentRecord.comment)}</strong></div>` : ''}
   </div>`;
 }
 async function adminViewOrderFiles(orderId, btnEl){

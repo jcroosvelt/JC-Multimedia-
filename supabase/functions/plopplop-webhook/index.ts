@@ -56,6 +56,11 @@ Deno.serve(async (req: Request) => {
       const { data: pay } = await supabase.from("payments").select("amount").eq("reference", reference).maybeSingle();
       if (pay && Math.round(Number(pay.amount)) !== Math.round(received)) {
         console.log("webhook_montant_different", JSON.stringify({ reference, attendu: pay.amount, recu: received }));
+        // Reste non confirmé, mais avec une note : l'argent a pu arriver, à vérifier à la main.
+        await supabase.from("payments").update({
+          comment: `À vérifier : PLOP PLOP annonce ${received} HTG reçus au lieu de ${pay.amount} HTG`,
+          updated_at: new Date().toISOString(),
+        }).eq("reference", reference).neq("status", "Confirmé");
         return new Response("OK (montant différent, non confirmé)", { status: 200 });
       }
     }

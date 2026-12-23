@@ -1,14 +1,15 @@
-# Fonctions Edge durcies (NON DÉPLOYÉES — à valider avant déploiement)
+# Fonctions Edge durcies (en service depuis le 23/12/2026)
 
-Audit sécurité du 25/11/2026. Ces versions corrigent des points sans changer le
-comportement normal. **Elles n'ont pas été testées avec le vrai PLOP PLOP** :
-tester en paiement réel de petit montant après déploiement.
+plopplop-webhook v7 et verify-payment v6. Testées en simulation et appelées en
+ligne ; le premier paiement réel après activation reste à vérifier.
+Retour arrière : redéployer les fichiers `*.avant-20261223.ts.txt` de ce dossier.
 
 ## plopplop-webhook
 - Ne rétrograde jamais un paiement déjà « Confirmé » (un webhook « failed » rejoué
   ou arrivé en retard ne peut plus annuler un paiement confirmé).
 - Si PLOP PLOP envoie un montant (`amount` ou `montant`) qui ne correspond pas au
-  montant attendu en base, le paiement n'est PAS confirmé (journalisé).
+  montant attendu en base, le paiement n'est PAS confirmé ; une note « À vérifier » s'affiche
+  sur la commande dans l'admin.
 
 ## verify-payment
 - CORS limité au site (plus de `*`).
