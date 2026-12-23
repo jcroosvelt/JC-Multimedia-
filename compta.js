@@ -15,7 +15,7 @@
     already_voided: 'Cette opération est déjà annulée.', has_refunds: "Cette recette a des remboursements : annulez-les d'abord.", not_refundable: 'Cette opération ne peut pas être remboursée.',
     rate_required: 'Taux de change obligatoire entre deux devises.', rate_not_allowed: 'Pas de taux entre deux comptes de même devise.', same_account: 'Choisissez deux comptes différents.',
     forbidden: "Vous n'avez pas l'autorisation de faire cette opération.", invalid_items: 'Lignes de facture invalides.', invalid_party: 'Client ou fournisseur invalide.', has_payments: 'Une facture déjà payée ne peut pas être annulée.',
-    invoice_cancelled: 'Cette facture est annulée.', order_not_found: 'Commande introuvable.', invalid_category: 'Catégorie invalide.', invalid_due_date: "L'échéance précède la date de la facture.", cannot_void_reversal: 'Une annulation ne peut pas être annulée.'
+    invoice_cancelled: 'Cette facture est annulée.', order_not_found: 'Commande introuvable.', invalid_category: 'Catégorie invalide.', already_invoiced: 'Une facture existe déjà pour ce devis.', quote_not_found: 'Demande de devis introuvable.', invalid_due_date: "L'échéance précède la date de la facture.", cannot_void_reversal: 'Une annulation ne peut pas être annulée.'
   };
   function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
   function $(s, r){ return (r || document).querySelector(s); }
@@ -401,6 +401,42 @@
       }catch(e){ $('#finJrList').innerHTML = '<div class="fin-alert">' + esc(errMsg(e)) + '</div>'; }
     }
     wirePeriod('finJrPeriod', draw); $('#finJrAcc').onchange = draw; $('#finJrQ').oninput = draw; draw();
+  };
+
+  /* ---------- devis → facture (appelé par admin-devis.js) ---------- */
+  window.finPrintInvoice = async function(id){
+    try{ await loadBase(); await docInvoice(id); }catch(e){ toast(errMsg(e)); }
+  };
+  window.finInvoiceFromQuote = async function(q, done){
+    try{ await loadBase(); }catch(e){ toast(errMsg(e)); return; }
+    var dg = function(s){ return String(s || '').replace(/[^0-9]/g, ''); }, tel = dg(q.phone), mail = String(q.email || '').toLowerCase();
+    var custs = S.parties.filter(function(p){ return p.kind === 'customer'; });
+    var match = (tel.length >= 8 && custs.find(function(p){ return dg(p.phone) === tel; })) || (mail && custs.find(function(p){ return String(p.email || '').toLowerCase() === mail; })) || null;
+    // Une fiche au même téléphone ou e-mail est réutilisée ; « nouveau client » n'est proposé que s'il n'y en a pas.
+    var partySel = '<select name="party">' + (match ? '' : '<option value="">Nouveau client : ' + esc(q.name) + '</option>') + opts(custs.map(function(p){ return [p.id, p.name + (p.phone ? ' · ' + p.phone : '')]; }), match ? match.id : null) + '</select>';
+    var f = modal('Facture pour le devis ' + q.ref, field('Client', partySel)
+      + '<div class="fin-two">' + field('Date', '<input type="date" name="issued" value="' + today() + '" required>') + field('Échéance (facultatif)', '<input type="date" name="due">') + field('Devise', '<select name="cur"><option>HTG</option><option>USD</option></select>') + '</div>'
+      + '<div class="form-field"><label>Lignes : indiquez le prix unitaire</label><div class="fin-lines">' + (q.items || []).map(function(i){
+          return line(i.title + (i.note ? ' — ' + i.note : ''), i.qty); }).join('') + '</div><button type="button" class="btn btn-ghost" data-addline>+ Ajouter une ligne</button></div>'
+      + '<p class="fin-total" data-total></p>' + field('Notes', '<input type="text" name="notes" maxlength="1000" value="Devis ' + esc(q.ref) + '">'),
+      async function(fm){
+        var items = rows().map(function(l){
+          if(!l.q || !l.p || !l.d) throw new Error('invalid_items'); return { description: l.d, quantity: l.q, unit_price: l.p }; });
+        var r = await db.rpc('fin_invoice_from_quote', { p_quote: q.id, p_party: fm.party.value ? Number(fm.party.value) : null, p_issued: fm.issued.value, p_due: fm.due.value || null, p_currency: fm.cur.value, p_items: items, p_notes: fm.notes.value.trim() || null });
+        if(r.error) throw r.error;
+        toast('Facture ' + r.data.number + ' créée'); if(done) done(r.data);
+      });
+    function line(d, qty){ return '<div class="fin-line"><input name="d" placeholder="Description" aria-label="Description" maxlength="450" value="' + esc(d) + '" required><input name="q" placeholder="Qté" aria-label="Quantité" inputmode="decimal" value="' + esc(qty) + '" style="max-width:70px;" required><input name="p" placeholder="Prix unitaire" aria-label="Prix unitaire" inputmode="decimal" style="max-width:110px;" required><button type="button" class="btn btn-ghost" data-rm aria-label="Retirer">✕</button></div>'; }
+    function rows(){ return $$('.fin-line', f).map(function(l){ var p = $('[name=p]', l).value.trim().replace(',', '.'); return { d: $('[name=d]', l).value.trim(), q: amount($('[name=q]', l).value), p: /^\d+(\.\d{1,2})?$/.test(p) ? p : null }; }); }
+    // Total indicatif : le montant enregistré est recalculé par la base.
+    function total(){ var c = rows().reduce(function(a, l){ return a + (l.q && l.p ? Math.round(Number(l.q) * Number(l.p) * 100) : 0); }, 0); $('[data-total]', f).textContent = 'Total : ' + fmt(c / 100, f.cur.value); }
+    f.addEventListener('input', total); f.addEventListener('change', total);
+    f.addEventListener('click', function(ev){
+      if(ev.target.closest('[data-addline]')) $('.fin-lines', f).insertAdjacentHTML('beforeend', line('', 1));
+      var rm = ev.target.closest('[data-rm]'); if(rm && $$('.fin-line', f).length > 1) rm.closest('.fin-line').remove();
+      total();
+    });
+    total(); var fp = $('[name=p]', f); if(fp) fp.focus();
   };
 
   /* ---------- point d'entrée appelé par showAdminTab ---------- */

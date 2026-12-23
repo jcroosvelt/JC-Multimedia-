@@ -13,3 +13,4 @@
 .fin-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.fin-err{color:var(--coral-deep);font-weight:600;min-height:1.2em;margin:6px 0 0}.fin-two{display:grid;gap:10px;grid-template-columns:1fr}@media(min-width:560px){.fin-two{grid-template-columns:1fr 1fr 1fr}}.fin-two .form-field{margin:0}
 .fin-line{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}.fin-line input{flex:1;min-width:90px;padding:8px;border:1px solid var(--line);border-radius:8px}.fin-check{display:flex;gap:8px;align-items:center;margin:8px 0}
 .fin-modal select,.fin-modal input[type=text],.fin-modal input[type=date],.fin-modal textarea{width:100%}
+@media(max-width:520px){.fin-line{padding-bottom:8px;border-bottom:1px solid var(--line)}.fin-line [name=d]{flex:1 1 100%}}
